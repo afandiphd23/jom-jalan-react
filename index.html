@@ -747,6 +747,16 @@ const ROUTE_META={
  "pan-borneo":{code:"AH150",title:"Pan Borneo",state:"Sarawak"},
  "ghost":{code:"E8",title:"Jalan Lama Karak",state:"Pahang · 12:00am"}
 };
+/* Cuaca: Auto ialah asal — diundi setiap pemanduan, kebanyakan cerah/mendung.
+   Hujan & ribut sekali-sekala saja, bukan sepanjang masa. */
+const WEATHERS=[["auto","🎲 Auto"],["cerah","☀️ Cerah"],["mendung","☁️ Mendung"],["hujan","🌧️ Hujan"],["ribut","⛈️ Ribut"],["kabus","🌫️ Kabus"]];
+const WEATHER_LABEL={cerah:"☀️ Cerah",mendung:"☁️ Mendung · Cloudy",hujan:"🌧️ Hujan · Cloudy",ribut:"⛈️ Ribut petir",kabus:"🌫️ Kabus"};
+function pickWeather(selWeather,ghost){
+  if(ghost)return "kabus";
+  if(selWeather&&selWeather!=="auto")return selWeather;
+  const r=Math.random();
+  return r<.42?"cerah":r<.72?"mendung":r<.82?"kabus":r<.95?"hujan":"ribut";
+}
 function buildCenterline(track){
   const pts=[];let x=0,z=0,h=0;
   pts.push({x:0,y:0,z:0,h:0});
@@ -1100,6 +1110,10 @@ function makeFlyKit(player,color){
     const mesh=new T.Mesh(geo,wingMat);mesh.rotation.x=-Math.PI/2;mesh.castShadow=true;return mesh;};
   const mkWing=side=>{
     const pivot=new T.Group();pivot.position.set(side*W*.40,.82,.18);
+    /* keadaan asal: terlipat habis — selari badan, masuk ke dalam flank, tersembunyi */
+    pivot.rotation.y=-side*1.54;pivot.rotation.z=side*-.04;
+    pivot.scale.setScalar(.42);pivot.position.x=side*W*.40*.72;pivot.position.y=.72;
+    pivot.visible=false;
     pivot.add(wingGeo(side));
     const tip=box(.5,.085,.5,goldMat);tip.position.set(side*2.52,.045,-.02);pivot.add(tip);
     const winglet=box(.06,.42,.44,wingMat);winglet.position.set(side*2.72,.22,-.04);
@@ -1110,10 +1124,10 @@ function makeFlyKit(player,color){
     nav.position.set(side*2.78,.1,-.04);pivot.add(nav);
     const strut=new T.Mesh(new T.CylinderGeometry(.035,.035,1.5,7),M.post);
     strut.position.set(side*1.05,-.24,.05);strut.rotation.z=side*1.12;pivot.add(strut);
-    kit.add(pivot);return {pivot,navMat};};
+    kit.add(pivot);return {pivot,navMat,side,baseX:side*W*.40};};
   const wingR=mkWing(1),wingL=mkWing(-1);
   /* sayap ekor + sirip menegak (muncul bila sayap terkembang) */
-  const tail=new T.Group();tail.position.set(0,H-.18,L/2-.32);kit.add(tail);
+  const tail=new T.Group();tail.position.set(0,H-.18,L/2-.32);tail.visible=false;kit.add(tail);
   [-1,1].forEach(side=>{
     const sh=new T.Shape();
     sh.moveTo(0,.3);sh.lineTo(side*1.15,.16);sh.lineTo(side*1.15,-.14);sh.lineTo(0,-.34);sh.closePath();
@@ -1128,7 +1142,7 @@ function makeFlyKit(player,color){
   const strobe=new T.Mesh(new T.SphereGeometry(.06,10,8),strobeMat);
   strobe.position.set(0,.72,-.02);tail.add(strobe);
   /* kipas ducted belakang */
-  const prop=new T.Group();prop.position.set(0,1.02,L/2+.46);kit.add(prop);
+  const prop=new T.Group();prop.position.set(0,1.02,L/2+.46);prop.visible=false;kit.add(prop);
   const ring=new T.Mesh(new T.TorusGeometry(.64,.085,12,30),darkMat);
   ring.castShadow=true;prop.add(ring);
   const ringStripe=new T.Mesh(new T.TorusGeometry(.64,.03,8,30),goldMat);
@@ -1186,14 +1200,20 @@ function ribbonGeo(track,offsets,uvV,opts){
 function createWorld3D(g,sel,quality){
   const T=THREE,M=sharedMats(),track=g.track,route=g.route;
   buildCenterline(track);
-  const time=route.ghost?"malam":sel.time,rain=sel.weather==="hujan"&&!route.ghost;
+  const weather=route.ghost?"kabus":(sel.weather&&sel.weather!=="auto"?sel.weather:"cerah");
+  const time=route.ghost?"malam":sel.time;
+  const rain=(weather==="hujan"||weather==="ribut")&&!route.ghost;
+  const storm=weather==="ribut"&&!route.ghost,cloudy=weather==="mendung";
+  const foggy=weather==="kabus"&&!route.ghost,dim=rain||cloudy||foggy;
   const wet=rain||route.ghost;
   const scene=new T.Scene();
-  const skyCols={pagi:rain?[0x8fa5b2,0xc3cfd2]:[0x5fb6c9,0xd8ecd9],
-    senja:[0x3d5a8a,0xffb37a],malam:[0x081426,0x1c3350]}[time];
-  const fogCol=route.ghost?0x14202c:rain?0xaebfc2:time==="malam"?0x10203a:time==="senja"?0xe8a878:0xcfe4d8;
+  const skyCols={pagi:storm?[0x5f707c,0x93a5ab]:rain?[0x8fa5b2,0xc3cfd2]:(cloudy||foggy)?[0x7e97a8,0xc9d6d2]:[0x5fb6c9,0xd8ecd9],
+    senja:dim?[0x3a4a63,0xc98d68]:[0x3d5a8a,0xffb37a],
+    malam:storm?[0x050d18,0x12233a]:dim?[0x0a1626,0x24344a]:[0x081426,0x1c3350]}[time];
+  const fogCol=route.ghost?0x14202c:foggy?(time==="malam"?0x2a3c4e:0xc4d2d2):rain?0xaebfc2:cloudy?(time==="malam"?0x16263c:0xbccfc9):time==="malam"?0x10203a:time==="senja"?0xe8a878:0xcfe4d8;
   const far=quality.detail>=2?560:quality.detail===1?420:290;
-  scene.fog=new T.Fog(fogCol,route.ghost?26:rain?60:90,route.ghost?190:far);
+  scene.fog=new T.Fog(fogCol,route.ghost?26:foggy?16:storm?42:rain?60:cloudy?78:90,
+    route.ghost?190:foggy?Math.min(200,far*.55):storm?far*.72:far);
   /* langit kubah gradien */
   const sky=new T.Mesh(new T.SphereGeometry(Math.min(620,far+150),24,14),new T.ShaderMaterial({
     side:T.BackSide,depthWrite:false,fog:false,
@@ -1204,10 +1224,10 @@ function createWorld3D(g,sel,quality){
   const camera=new T.PerspectiveCamera(64,1,.1,far+190);
   /* cahaya */
   const hemi=new T.HemisphereLight(time==="malam"?0x33507a:0xcfe4f2,time==="malam"?0x10241a:0x3c6b3c,
-    time==="malam"?.7:rain?.82:1.05);
+    time==="malam"?(dim?.62:.7):storm?.68:rain?.82:(cloudy||foggy)?.9:1.05);
   scene.add(hemi);
   const sun=new T.DirectionalLight(time==="senja"?0xffa050:time==="malam"?0xaec6e8:0xfff2d8,
-    time==="malam"?.8:rain?1.05:2.1);
+    time==="malam"?(dim?.62:.8):storm?.72:rain?1.05:(cloudy||foggy)?1.2:2.1);
   if(quality.detail>0){sun.castShadow=true;
     sun.shadow.mapSize.set(quality.detail>=2?1024:512,quality.detail>=2?1024:512);
     sun.shadow.camera.left=-70;sun.shadow.camera.right=70;
@@ -1215,9 +1235,9 @@ function createWorld3D(g,sel,quality){
     sun.shadow.camera.near=1;sun.shadow.camera.far=320;sun.shadow.bias=-0.0006;}
   scene.add(sun);scene.add(sun.target);
   const sunBall=new T.Mesh(new T.SphereGeometry(26,16,12),
-    new T.MeshBasicMaterial({color:time==="malam"?0xf4f1de:time==="senja"?0xffc37a:0xfff6d8,fog:false,transparent:true,opacity:rain?.35:.95}));
+    new T.MeshBasicMaterial({color:time==="malam"?0xf4f1de:time==="senja"?0xffc37a:0xfff6d8,fog:false,transparent:true,opacity:rain?.3:(cloudy||foggy)?.45:.95}));
   scene.add(sunBall);
-  if(time==="malam"){ /* bintang */
+  if(time==="malam"&&weather==="cerah"){ /* bintang — malam cerah saja */
     const n=quality.stars,arr=new Float32Array(n*3);
     for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,e=Math.random()*.9+.15,r=Math.min(560,far+120);
       arr[i*3]=Math.cos(a)*Math.cos(e)*r;arr[i*3+1]=Math.sin(e)*r;arr[i*3+2]=Math.sin(a)*Math.cos(e)*r;}
@@ -1231,7 +1251,7 @@ function createWorld3D(g,sel,quality){
     {x:-150,y:16},{x:-95,y:9},{x:-58,y:4.2},{x:-38,y:1.4},{x:-29,y:.25},{x:-13,y:.12},
     {x:-8.6,y:-.02},{x:8.6,y:-.02},{x:13,y:.3},{x:22,y:1.1},{x:38,y:2.6},{x:62,y:5.5},{x:100,y:11},{x:155,y:19}
   ],9,{uvU:26,bridgeDrop:26,noise:1.1,step:2}),
-    new T.MeshStandardMaterial({map:grassTex,roughness:1,color:time==="malam"?0x4d6a56:rain?0x74906f:0xc4d2bc}));
+    new T.MeshStandardMaterial({map:grassTex,roughness:1,color:time==="malam"?0x4d6a56:rain?0x74906f:(cloudy||foggy)?0x93a98e:0xc4d2bc}));
   ground.receiveShadow=true;scene.add(ground);
   /* jalan utama + lorong bertentangan */
   const roadMat=new T.MeshStandardMaterial({map:roadTexture(wet),roughness:wet?.34:.82,metalness:wet?.16:.02,
@@ -1331,10 +1351,10 @@ function createWorld3D(g,sel,quality){
   }
   /* awan */
   const glowTex=glowTexture();
-  if(time!=="malam"){
-    const cloudMat=new T.SpriteMaterial({map:glowTex,color:rain?0x9fb2ba:0xffffff,transparent:true,opacity:rain?.5:.34,depthWrite:false,fog:false});
+  if(time!=="malam"||dim){
+    const cloudMat=new T.SpriteMaterial({map:glowTex,color:storm?0x5d6d78:rain?0x9fb2ba:cloudy?0xaebfc6:time==="malam"?0x8fa5ba:0xffffff,transparent:true,opacity:storm?.62:rain?.5:cloudy?.52:foggy?.4:.34,depthWrite:false,fog:false});
     const rand=rng(route.seed+77),tmp={};
-    for(let i=0;i<track.center.length;i+=72){
+    for(let i=0;i<track.center.length;i+=(dim?46:72)){
       pointAt(track,i*SEG,(rand()-.5)*420,tmp);
       const sp=new T.Sprite(cloudMat);
       sp.position.set(tmp.x,tmp.y+95+rand()*55,tmp.z);
@@ -1396,7 +1416,7 @@ function createWorld3D(g,sel,quality){
     (it,k,v,e,sc)=>{const p=placeAt(it,.5);v.set(p.x,p.y,p.z);e.set(0,-p.h+(k%3)*.2,.04);sc.set(1,1,1);});
   /* lampu jalan */
   const lampGlowMat=new T.SpriteMaterial({map:glowTex,color:0xffd9a0,transparent:true,
-    opacity:time==="pagi"&&!rain?.14:.62,depthWrite:false});
+    opacity:time==="pagi"&&!dim?.14:.62,depthWrite:false});
   if(byType.lamp){
     instanced(byType.lamp,new T.CylinderGeometry(.07,.1,7.6,7),M.post,
       (it,k,v,e,sc)=>{const p=placeAt(it,3.8);v.set(p.x,p.y,p.z);e.set(0,0,0);sc.set(1,1,1);});
@@ -1405,12 +1425,12 @@ function createWorld3D(g,sel,quality){
         pointAt(track,it.z,it.off*LAT+side*1.0,tmpP);
         v.set(tmpP.x,tmpP.y+7.55,tmpP.z);e.set(0,-tmpP.h,0);sc.set(1,1,1);});
     const headMat=new T.MeshStandardMaterial({color:0xffe2a0,emissive:0xffc76a,
-      emissiveIntensity:time==="pagi"&&!rain?.35:2.4});
+      emissiveIntensity:time==="pagi"&&!dim?.35:2.4});
     instanced(byType.lamp,new T.BoxGeometry(.72,.13,.3),headMat,
       (it,k,v,e,sc)=>{const side=it.off<0?1:-1;
         pointAt(track,it.z,it.off*LAT+side*1.95,tmpP);
         v.set(tmpP.x,tmpP.y+7.5,tmpP.z);e.set(0,-tmpP.h,0);sc.set(1,1,1);});
-    if(time!=="pagi"||rain){
+    if(time!=="pagi"||dim){
       const glowPts=[],reflList=[];
       byType.lamp.forEach((it,li)=>{if(li%2)return;
         const side=it.off<0?1:-1;
@@ -1625,7 +1645,7 @@ function createWorld3D(g,sel,quality){
       fascia.position.set(0,5.95,z);if(z<0)fascia.rotation.y=Math.PI;grp.add(fascia);});
     /* lampu bawah kanopi */
     const stripMat=new T.MeshStandardMaterial({color:0xfff3cf,emissive:0xffedb5,
-      emissiveIntensity:lama?.7:(time==="pagi"&&!rain?.5:2.2)});
+      emissiveIntensity:lama?.7:(time==="pagi"&&!dim?.5:2.2)});
     [-3.6,3.6].forEach(z=>{const strip=box(18.4,.07,.34,stripMat);
       strip.position.set(0,5.44,z);strip.castShadow=false;grp.add(strip);});
     if(lama)toll._flicker=stripMat;
@@ -1778,7 +1798,7 @@ function createWorld3D(g,sel,quality){
       const pole=new T.Mesh(new T.CylinderGeometry(.09,.12,8.6,8),M.post);
       pole.position.set(x,4.3,9.5);grp.add(pole);
       const head=box(1.1,.16,.4,new T.MeshStandardMaterial({color:0xffe2a0,
-        emissive:0xffc76a,emissiveIntensity:time==="pagi"&&!rain?.3:2.4}));
+        emissive:0xffc76a,emissiveIntensity:time==="pagi"&&!dim?.3:2.4}));
       head.position.set(x,8.65,9.5);grp.add(head);});
     scene.add(grp);cullables.push({obj:grp,z:toll.z});
   });
@@ -1832,7 +1852,7 @@ function createWorld3D(g,sel,quality){
   scene.add(player);
   /* lampu depan pemain */
   const headSpots=[],headCones=[];
-  if(time!=="pagi"||rain){
+  if(time!=="pagi"||dim){
     [-.62,.62].forEach((x,si)=>{
       if(si===0){const spot=new T.SpotLight(0xffedb5,time==="malam"?130:55,80,.5,.65,1.7);
         spot.position.set(0,.8,-player.userData.L/2);
@@ -1859,12 +1879,12 @@ function createWorld3D(g,sel,quality){
   /* hujan 3D */
   let rainLines=null,rainPos=null;
   if(rain){
-    const n=quality.detail>=2?750:quality.detail===1?420:170;
+    const n=Math.round((quality.detail>=2?750:quality.detail===1?420:170)*(storm?1.7:1));
     rainPos=new Float32Array(n*6);
     for(let i=0;i<n;i++){const x=(Math.random()-.5)*76,y=Math.random()*34,z=(Math.random()-.5)*76;
-      rainPos.set([x,y,z,x-.35,y-1.15,z],i*6);}
+      rainPos.set([x,y,z,x-(storm?.7:.35),y-(storm?1.7:1.15),z],i*6);}
     const geo=new T.BufferGeometry();geo.setAttribute("position",new T.BufferAttribute(rainPos,3));
-    rainLines=new T.LineSegments(geo,new T.LineBasicMaterial({color:0xcfe2ee,transparent:true,opacity:.42}));
+    rainLines=new T.LineSegments(geo,new T.LineBasicMaterial({color:0xcfe2ee,transparent:true,opacity:storm?.56:.42}));
     rainLines.frustumCulled=false;scene.add(rainLines);
   }
   /* semburan tayar / asap */
@@ -1876,7 +1896,7 @@ function createWorld3D(g,sel,quality){
   let sprayIdx=0;
   const world={scene,camera,player,trafficMeshes,coinMeshes,ghostMeshes,opposite,
     camPos:new T.Vector3(0,4,14),camInit:false,orbitAng:0,orbitIdle:0,prevSpeed:0,
-    wheelSpin:0,oppSpin:0,time,rain,wet,sky,sun,sunBall,water,rainLines,rainPos,
+    wheelSpin:0,oppSpin:0,time,weather,rain,storm,cloudy,foggy,dim,wet,boltCd:2.5,sky,sun,sunBall,water,rainLines,rainPos,
     spray,sprayPos,sprayVel,sprayLife,sprayIdx:0,tailGlow,tailRefl,far,cullables,
     flyKit,flyShadow,propSpin:0,headSpots,headCones};
   return world;
@@ -1908,7 +1928,7 @@ function updateWorld3D(world,g,dt,keys,sel){
   ud.wheels.forEach(w=>{w.rotation.x=world.wheelSpin;});
   ud.front.forEach(w=>{w.rotation.y=-g.steer*.42;});
   const braking=keys.brake;
-  ud.brakeMat.emissiveIntensity=braking?3.4:world.time==="pagi"&&!world.rain?.7:1.5;
+  ud.brakeMat.emissiveIntensity=braking?3.4:world.time==="pagi"&&!world.dim?.7:1.5;
   world.tailGlow.material.opacity=braking?.7:.3;
   const blink=Math.floor(now/420)%2===0;
   ud.sigL.emissiveIntensity=g.signal==="L"&&blink?2.6:.18;
@@ -1916,13 +1936,18 @@ function updateWorld3D(world,g,dt,keys,sel){
   if(ud.passenger)ud.passenger.visible=!!g.passenger;
   /* kit terbang: sayap terkembang/terlipat, kipas berpusing, api ekzos, strobe */
   if(world.flyKit){
-    const fk=world.flyKit,fold=1-wingT;
-    fk.wingR.pivot.rotation.y=-1.24*fold-.1*wingT;
-    fk.wingL.pivot.rotation.y=1.24*fold+.1*wingT;
-    fk.wingR.pivot.rotation.z=.07*wingT-.1*fold;
-    fk.wingL.pivot.rotation.z=-.07*wingT+.1*fold;
-    const ws=.62+.38*wingT;
-    fk.wingR.pivot.scale.set(ws,1,ws);fk.wingL.pivot.scale.set(ws,1,ws);
+    const fk=world.flyKit;
+    /* tutup habis: lipat 88° selari badan (bukan 71°), kecilkan ke 42%,
+       tarik pivot masuk ke dalam flank dan sembunyikan terus bila wingT=0 —
+       tiada hujung sayap/winglet terkeluar dari badan masa pandu biasa */
+    const wt=wingT*wingT*(3-2*wingT),fold=1-wt,ws=.42+.58*wt;
+    [fk.wingR,fk.wingL].forEach(w=>{
+      w.pivot.rotation.y=-w.side*(1.54*fold+.1*wt);
+      w.pivot.rotation.z=w.side*(.07*wt-.04*fold);
+      w.pivot.scale.setScalar(ws);
+      w.pivot.position.x=w.baseX*(1-.28*fold);
+      w.pivot.position.y=.82-.1*fold;
+      w.pivot.visible=wingT>.015;});
     fk.tail.scale.set(Math.max(.05,wingT),Math.max(.05,wingT),1);
     fk.tail.visible=wingT>.04;
     fk.prop.visible=wingT>.04;
@@ -2037,13 +2062,17 @@ function updateWorld3D(world,g,dt,keys,sel){
   world.sun.position.copy(player.position).add(sunOff);
   world.sun.target.position.copy(player.position);
   world.sunBall.position.copy(player.position).add(sunOff.clone().multiplyScalar(2.1));
+  /* ribut: kilat sekali-sekala */
+  if(world.storm&&dt>0){world.boltCd-=dt;
+    if(world.boltCd<=0){g.flash=Math.max(g.flash||0,.85);world.boltCd=3+Math.random()*6;}}
   /* hujan */
   if(world.rainLines){
     const arr=world.rainPos,cx=player.position.x,cy=player.position.y,cz=player.position.z;
     for(let i=0;i<arr.length;i+=6){
-      arr[i+1]-=30*dt;arr[i+4]-=30*dt;arr[i]-=4.5*dt;arr[i+3]-=4.5*dt;
+      const fall=world.storm?44:30,slant=world.storm?10:4.5;
+      arr[i+1]-=fall*dt;arr[i+4]-=fall*dt;arr[i]-=slant*dt;arr[i+3]-=slant*dt;
       if(arr[i+1]<cy-2){const x=cx+(Math.random()-.5)*80,z=cz+(Math.random()-.5)*80,y=cy+26+Math.random()*10;
-        arr[i]=x;arr[i+1]=y;arr[i+2]=z;arr[i+3]=x-.35;arr[i+4]=y-1.15;arr[i+5]=z;}
+        arr[i]=x;arr[i+1]=y;arr[i+2]=z;arr[i+3]=x-(world.storm?.7:.35);arr[i+4]=y-(world.storm?1.7:1.15);arr[i+5]=z;}
       if(Math.abs(arr[i]-cx)>55)arr[i]=cx+(Math.random()-.5)*80;
       if(Math.abs(arr[i+2]-cz)>55)arr[i+2]=cz+(Math.random()-.5)*80;
     }
@@ -2313,7 +2342,7 @@ function SpeedoGauge(props){
 }
 function App(){
   const [screen,setScreen]=useState("menu");
-  const [sel,setSel]=useState({car:2,color:4,route:1,traffic:34,time:"malam",weather:"hujan",mission:0});
+  const [sel,setSel]=useState({car:2,color:4,route:1,traffic:34,time:"malam",weather:"auto",mission:0});
   const [wallet,setWallet]=useState(120);
   const [upg,setUpg]=useState({enjin:0,tayar:0,tangki:0});
   const [ach,setAch]=useState({});
@@ -2325,6 +2354,7 @@ function App(){
   const [fueling,setFueling]=useState(null); /* {dispensed,target} masa pump berjalan */
   const [finish,setFinish]=useState(null);
   const [count,setCount]=useState(0);
+  const [runWeather,setRunWeather]=useState("cerah"); /* cuaca sebenar pemanduan ini (Auto diundi di startRun) */
   const [hud,setHud]=useState({speed:0,fuelPct:100,fuelL:40,tankL:40,damage:0,coins:0,distKm:0,remainKm:0,pct:0,nextStop:"",nowStop:"",nextKm:0,avg:0,top:0,hits:0,elapsed:0,rnrNear:null,hesCd:0,signal:null,cruise:false,turbo:0,combo:0,steer:0,gear:"N",tng:50,tolNext:null,crash:null,flyMode:"ground",alt:0,vy:0});
   const [camMode,setCamMode]=useState(0);
   const [headlight,setHeadlight]=useState(true);
@@ -2517,10 +2547,11 @@ function App(){
   /* ---------- mula / tamat ---------- */
   function startRun(routeIdx){
     const r=ROUTES[routeIdx!=null?routeIdx:sel.route],c=car;
+    const w=pickWeather(sel.weather,r.ghost);setRunWeather(w);
     const track=buildTrack(r,sel.traffic);
     imgFor(r.id==="plus-penang"?"bg-penang":r.id==="pan-borneo"?"bg-borneo":(r.id==="lpt"||r.ghost)?"bg-karak":"bg-plus");
     imgFor("palm");imgFor("backdrop");
-    G.current={track,route:r,car:c,position:0,playerX:.92,speed:0,steer:0,steerDrag:false,skyOff:0,runId:Date.now()+Math.random(),camMode:0,avgSpeed:0,cruiseSpeed:cruiseSpd,
+    G.current={track,route:r,car:c,weather:w,position:0,playerX:.92,speed:0,steer:0,steerDrag:false,skyOff:0,runId:Date.now()+Math.random(),camMode:0,avgSpeed:0,cruiseSpeed:cruiseSpd,
       fuel:Math.round(c.tank*.68*10)/10,damage:0,coins:0,score:0,overtakes:0,combo:0,bestCombo:0,hits:0,signal:null,signalCount:0,
       cruise:false,turbo:0,hesCd:0,repairs:0,rnrStops:0,aes:0,overTime:0,elapsed:0,topReached:0,
       tng:50,tolPaid:0,tolCount:0,
@@ -2533,7 +2564,7 @@ function App(){
     ensureAudio();if(engineRef.current)engineRef.current.ctx.resume();
     if(r.ghost){showToast("👻 Laluan Ghost — 12:00 tengah malam","Tol Gombak ke Karak Lama. GPS signal hilang… jangan toleh belakang.",4200);
       const idx=STATIONS.findIndex(s=>s.name==="Radio Klasik");setTimeout(()=>playStation(idx),600);}
-    else showToast(r.name,r.from+" → "+r.to+" · "+r.km+" km · 🎯 "+mission.name+" · ⛽ tangki 68% — singgah R&R isi minyak, gais!"+((TOLLS[r.id]||[]).length?" · 🛂 baki eWallet RM50 untuk plaza tol.":" · 🛂 laluan bebas tol.")+" · 🛩️ tekan TERBANG (F) untuk terbang!",4200);
+    else showToast(r.name,r.from+" → "+r.to+" · "+r.km+" km · "+WEATHER_LABEL[w]+(sel.weather==="auto"?" (Auto)":"")+" · 🎯 "+mission.name+" · ⛽ tangki 68% — singgah R&R isi minyak, gais!"+((TOLLS[r.id]||[]).length?" · 🛂 baki eWallet RM50 untuk plaza tol.":" · 🛂 laluan bebas tol.")+" · 🛩️ tekan TERBANG (F) untuk terbang!",4200);
   }
   function finishRun(g){
     g.finished=true;unlock("tiba");
@@ -2606,10 +2637,10 @@ function App(){
       if(!pausedRef.current&&!modalRef.current&&!g.finished)update(g,dt);
       if(renderer){
         const q=qualityRef.current;
-        const wkey=g.runId+"|"+q.label+"|"+sel.time+"|"+sel.weather+"|"+sel.color+"|"+g.car.id;
+        const wkey=g.runId+"|"+q.label+"|"+sel.time+"|"+(g.weather||sel.weather)+"|"+sel.color+"|"+g.car.id;
         if(g._worldKey!==wkey){
           disposeWorld3D(g._world);
-          g._world=createWorld3D(g,sel,q);g._worldKey=wkey;
+          g._world=createWorld3D(g,{...sel,weather:g.weather||sel.weather},q);g._worldKey=wkey;
           g._world.camera.aspect=innerWidth/innerHeight;g._world.camera.updateProjectionMatrix();
           /* tiada PMREM: ia menyekat main thread dalam software WebGL / PC lama */
           renderer.shadowMap.enabled=q.detail>0;
@@ -2987,6 +3018,7 @@ function App(){
     const q=qualityRef.current,hi=q.detail>=2;
     ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality=hi?"high":"medium";
     const time=g.route.ghost?"malam":sel.time,pal=PALETTES[time];
+    const wx=g.weather||"cerah",wxRain=(wx==="hujan"||wx==="ribut")&&!g.route.ghost;
     const horizon=H*.52;
     const bgKey=g.route.id==="plus-penang"?"bg-penang":g.route.id==="pan-borneo"?"bg-borneo":(g.route.id==="lpt"||g.route.ghost)?"bg-karak":"bg-plus";
     const bgImg=imgFor(bgKey),bg=bgImg.complete&&bgImg.naturalWidth?bgImg:imgFor("backdrop");
@@ -3002,7 +3034,7 @@ function App(){
       sg.addColorStop(1,"rgba(255,240,200,0)");ctx.fillStyle=sg;ctx.fillRect(0,0,W,H*.7);}
     if(time!=="pagi"){ctx.fillStyle=time==="malam"?"#f4f1de":"#ffdf8a";
       ctx.beginPath();ctx.arc(W*.82,H*.14,time==="malam"?26:38,0,7);ctx.fill();
-      if(time==="malam"){ctx.fillStyle="rgba(255,255,255,.85)";
+      if(time==="malam"&&wx==="cerah"){ctx.fillStyle="rgba(255,255,255,.85)";
         for(let i=0;i<qualityRef.current.stars;i++){const x=(i*173)%W,y=(i*97)%(H*.4);ctx.fillRect(x,y,2,2);}}}
     /* segmen jalan */
     const segs=g.track.segs,baseIdx=Math.floor(g.position/SEG)%segs.length;
@@ -3010,7 +3042,7 @@ function App(){
     const playerSeg=segs[Math.floor((g.position+PLAYERZ*.55)/SEG)%segs.length];
     const playerY=lerp(playerSeg.p1y,playerSeg.p2y,((g.position+PLAYERZ*.55)%SEG)/SEG);
     let maxy=H,x=0,dx=-(segs[baseIdx].curve*basePct);
-    const fogDensity=(g.route.ghost?.052:sel.weather==="hujan"?.03:.016)*(hi?.82:1);
+    const fogDensity=(g.route.ghost?.052:wx==="kabus"?.05:wx==="ribut"?.038:wx==="hujan"?.03:wx==="mendung"?.021:.016)*(hi?.82:1);
     const rendered=[];const stamp=(g._frame=(g._frame||0)+1);
     for(let n=0;n<qualityRef.current.draw;n++){
       const seg=segs[(baseIdx+n)%segs.length];
@@ -3029,7 +3061,7 @@ function App(){
       const r1=p1.w*1.14,r2=p2.w*1.14;
       poly(ctx,p1.x-r1,p1.y,p1.x+r1,p1.y,p2.x+r2,p2.y,p2.x-r2,p2.y,alt?pal.rumbleA:pal.rumbleB);
       poly(ctx,p1.x-p1.w,p1.y,p1.x+p1.w,p1.y,p2.x+p2.w,p2.y,p2.x-p2.w,p2.y,alt?pal.road:pal.roadB);
-      if(sel.weather==="hujan"){poly(ctx,p1.x-p1.w,p1.y,p1.x+p1.w,p1.y,p2.x+p2.w,p2.y,p2.x-p2.w,p2.y,hi?"rgba(180,220,255,.2)":"rgba(180,220,255,.13)");}
+      if(wxRain){poly(ctx,p1.x-p1.w,p1.y,p1.x+p1.w,p1.y,p2.x+p2.w,p2.y,p2.x-p2.w,p2.y,hi?"rgba(180,220,255,.2)":"rgba(180,220,255,.13)");}
       if(hi){/* garisan tepi putih + tekstur asfalt + rumput berjalur */
         const ew1=Math.max(.8,p1.w*.016),ew2=Math.max(.5,p2.w*.016);
         [-0.97,0.97].forEach(f=>poly(ctx,p1.x+p1.w*f-ew1,p1.y,p1.x+p1.w*f+ew1,p1.y,p2.x+p2.w*f+ew2,p2.y,p2.x+p2.w*f-ew2,p2.y,"rgba(245,242,230,.92)"));
@@ -3088,9 +3120,11 @@ function App(){
         ctx.beginPath();ctx.ellipse(W/2,H*.58,r*1.5,r,0,Math.PI,0);ctx.stroke();}
     }
     /* hujan & kabus ghost */
-    if(sel.weather==="hujan"&&!g.route.ghost){const nowMs=performance.now();
+    if((wx==="mendung"||wx==="kabus")&&!g.route.ghost){
+      ctx.fillStyle=wx==="kabus"?"rgba(205,220,226,.34)":"rgba(120,140,155,.18)";ctx.fillRect(0,0,W,H*.72);}
+    if(wxRain){const nowMs=performance.now();
       ctx.strokeStyle="rgba(190,225,255,.55)";ctx.lineWidth=1.4;ctx.beginPath();
-      for(let i=0;i<q.rain;i++){const x=(i*137+nowMs*.55)%W,y=(i*89+nowMs*.9)%H;
+      for(let i=0;i<q.rain*(wx==="ribut"?1.7:1);i++){const x=(i*137+nowMs*.55)%W,y=(i*89+nowMs*.9)%H;
         ctx.moveTo(x,y);ctx.lineTo(x-5,y+17);}ctx.stroke();
       if(hi){ctx.strokeStyle="rgba(220,240,255,.34)";ctx.lineWidth=2.4;ctx.beginPath();
         for(let i=0;i<70;i++){const x=(i*211+nowMs*.8)%W,y=(i*131+nowMs*1.35)%H;
@@ -3125,17 +3159,18 @@ function App(){
       ctx.beginPath();ctx.ellipse(px+pw*.32,py+6,pw*.05,pw*.14+Math.random()*pw*.06,0,0,7);ctx.fill();}
     ctx.save();ctx.translate(px,py);
     ctx.rotate(g.steer*(.035+.16*(g.wingT||0)));
-    if((g.wingT||0)>.03){const wt=g.wingT,span=pw*(.55+1.05*wt);
+    if((g.wingT||0)>.015){const wt=g.wingT,span=pw*(.34+1.26*wt); /* mula dalam badan, tutup habis bila wingT=0 */
       ctx.fillStyle=COLORS[sel.color][1];
       [-1,1].forEach(side=>{ctx.beginPath();
         ctx.moveTo(side*pw*.3,-pw*.16);ctx.lineTo(side*span,-pw*.3);
         ctx.lineTo(side*span,-pw*.12);ctx.lineTo(side*pw*.3,pw*.02);ctx.closePath();ctx.fill();
         ctx.fillStyle="#ffc21c";ctx.fillRect(side*span-(side>0?pw*.09:0),-pw*.3,pw*.09,pw*.18);
         ctx.fillStyle=COLORS[sel.color][1];});
+      const pr=.3+.7*wt; /* kipas ducted pun kecut masuk badan masa sayap melipat */
       ctx.strokeStyle="#23272b";ctx.lineWidth=Math.max(2,pw*.03);
-      ctx.beginPath();ctx.ellipse(0,-pw*.34,pw*.3,pw*.34,0,0,7);ctx.stroke();
+      ctx.beginPath();ctx.ellipse(0,-pw*.34,pw*.3*pr,pw*.34*pr,0,0,7);ctx.stroke();
       ctx.fillStyle="rgba(223,233,242,.35)";
-      ctx.beginPath();ctx.ellipse(0,-pw*.34,pw*.28,pw*.32,0,0,7);ctx.fill();}
+      ctx.beginPath();ctx.ellipse(0,-pw*.34,pw*.28*pr,pw*.32*pr,0,0,7);ctx.fill();}
     drawVehicle(ctx,0,0,pw,g.car.shape,COLORS[sel.color][1],
       {brake:keys.current.brake,signal:g.signal,plate:"DRFENDI",badge:g.car.name.replace("Perodua ","").replace("Proton ","").toUpperCase(),
        smoke:g.damage>45,passenger:g.passenger,detail:q.detail,night:time!=="pagi",
@@ -3371,9 +3406,9 @@ function App(){
         <img className="bg" src="assets/poster-real.jpg" fetchpriority="high" decoding="async" alt="Lebuh raya Malaysia dengan kereta dan pokok sawit" />
         <div className="shade"></div>
         <div className="in">
-          <span className="badge">⚛️ v7.0 🌙 HUD Malam · 🛩️ Kereta Terbang · 🛂 Plaza Tol Sebenar · drfendi studio ${quality==="high"?"· 🔥 KUALITI HIGH":""}</span>
+          <span className="badge">⚛️ v7.2 🌦️ Cuaca Pelbagai · 🌙 HUD Malam · 🛩️ Sayap Tutup Rapat · 🛩️ Kereta Terbang · 🛂 Plaza Tol Sebenar · drfendi studio ${quality==="high"?"· 🔥 KUALITI HIGH":""}</span>
           <h1>Jom <span>Jalan</span></h1>
-          <p>Redesign <strong>HUD Malam</strong> ikut gambar tu — minimap bulat atas kiri, pill radio Era FM atas tengah, meter bulat putih atas kanan, panel laluan E1 PLUS Northbound, stereng & pedal cyan. Simulator pemanduan santai Malaysia dalam <strong>3D sebenar</strong> — kereta bergerak dengan kamera kejar macam gambar tu: jalan basah berkilat, hujan atas lensa, penghadang besi, papan hijau R&R, minimap & meter bulat. 15 model kereta, 5 laluan termasuk 👻 Laluan Ghost, 51 stesen radio sebenar, ⛽ <strong>dah boleh isi minyak, gais!</strong> Singgah R&R Sungai Perak Pump 5, tekan +10 L atau Fill tank — dan sekarang 🛂 <strong>plaza tol sebenar</strong>: perlahan masuk lorong Touch 'n Go, RFID atau SmartTAG, palang naik, baki eWallet ditolak. Dan sekarang 💥 <strong>langgar ada akibat</strong>: sondol kereta, bergesel penghadang besi sampai percikan api, rempuh pulau & palang tol, langgar kon sampai terpelanting — kelajuan jatuh, kereta rosak, enjin nazak kalau teruk sangat. Paling baharu 🛩️ <strong>kereta terbang</strong>: tekan TERBANG, sayap terkembang dari sisi kereta, pecut 75 km/j dan berlepas — terbang atas jem dan plaza tol sampai 65 meter, lepas tu mendarat semula atas lebuh raya.</p>
+          <p>Redesign <strong>HUD Malam</strong> ikut gambar tu — minimap bulat atas kiri, pill radio Era FM atas tengah, meter bulat putih atas kanan, panel laluan E1 PLUS Northbound, stereng & pedal cyan. Simulator pemanduan santai Malaysia dalam <strong>3D sebenar</strong> — kereta bergerak dengan kamera kejar macam gambar tu: cuaca tak lagi hujan sepanjang masa — 🎲 Auto undi cerah, mendung, kabus, hujan atau ribut setiap pemanduan (atau kunci sendiri di setup), jalan basah berkilat & titisan atas lensa bila hujan saja, penghadang besi, papan hijau R&R, minimap & meter bulat. 15 model kereta, 5 laluan termasuk 👻 Laluan Ghost, 51 stesen radio sebenar, ⛽ <strong>dah boleh isi minyak, gais!</strong> Singgah R&R Sungai Perak Pump 5, tekan +10 L atau Fill tank — dan sekarang 🛂 <strong>plaza tol sebenar</strong>: perlahan masuk lorong Touch 'n Go, RFID atau SmartTAG, palang naik, baki eWallet ditolak. Dan sekarang 💥 <strong>langgar ada akibat</strong>: sondol kereta, bergesel penghadang besi sampai percikan api, rempuh pulau & palang tol, langgar kon sampai terpelanting — kelajuan jatuh, kereta rosak, enjin nazak kalau teruk sangat. Paling baharu 🛩️ <strong>kereta terbang</strong>: tekan TERBANG, sayap terkembang dari sisi kereta, pecut 75 km/j dan berlepas — terbang atas jem dan plaza tol sampai 65 meter, lepas tu mendarat semula atas lebuh raya.</p>
           <div className="row">
             <button className="btn" onClick=${()=>setScreen("setup")}>🚗 PEMANDUAN BAHARU</button>
             <button className="btn ghostb" onClick=${()=>setShowRadio(true)}>📻 RADIO 51 STESEN</button>
@@ -3412,7 +3447,7 @@ function App(){
             <div className="card"><h3>⛽ Dah Boleh Isi Minyak!</h3><p>Minyak berkurang macam drive sebenar. Berhenti di R&R — contohnya <strong>R&R Sungai Perak Pump 5</strong> di laluan Pulau Pinang — tengok liter tangki (cth 44.8 / 45 L), tekan <strong>+10 L</strong> atau <strong>Fill tank</strong>, pump berjalan sampai klik penuh. Lepas tu Plaza Tol Ipoh Utara 17.4 km di depan. Bengkel, makan & rehat pun ada.</p></div>
             <div className="card"><h3>🛂 Plaza Tol Sebenar</h3><p>Skudai, Ayer Keroh, Sungai Besi, Jalan Duta, Ipoh Utara, Juru, Gombak, Temerloh, Kuantan & Gemuruh — kanopi bernama, pondok tol, kon, papan kadar LED dan palang berbelang. Papan amaran 1 km & 500 m: pilih lorong <strong>Touch 'n Go</strong> (perlahan habis), <strong>RFID</strong> atau <strong>SmartTAG</strong> (lancar 30 km/j), dengar bip, tengok palang naik dan baki eWallet RM50 ditolak. Pan Borneo bebas tol — macam sebenar.</p></div>
             <div className="card"><h3>💥 Langgar Ada Akibat</h3><p>Sondol belakang lori, bergesel sisi masa memotong, langgar penghadang besi sampai percikan api beterbangan, rempuh pulau & palang tol, langgar kon sampai terpelanting — semua jadi apa: dentuman, kereta terpelanting, kelajuan jatuh, kerosakan naik, stereng menarik sebelah, dan enjin nazak 58 km/j kalau kerosakan cecah 85%. ⚙️ HESOYAM atau bengkel R&R untuk baiki.</p></div>
-            <div className="card"><h3>🛩️ Kereta Terbang</h3><p>Tekan butang <strong>🛩️ TERBANG</strong> (atau kekunci <strong>F</strong>) — sayap berlipat terkembang dari sisi kereta, sayap ekor & kipas ducted muncul, tayar terlipat. Pecut melepasi 75 km/j untuk berlepas, tahan <strong>▲ NAIK / ▼ TURUN</strong> kawal altitud sampai 65 m, membelok dengan stereng sampai terbang atas lorong bertentangan. Terbang melepasi 8 m atas plaza tol, tol tak dibayar — tapi rendah sangat langgar kanopi, perlahan bawah 62 km/j kena stall, dan mendarat kasar atau luar lebuh raya kereta rosak. Minyak pun lagi cepat habis di udara.</p></div>
+            <div className="card"><h3>🛩️ Kereta Terbang</h3><p>Tekan butang <strong>🛩️ TERBANG</strong> (atau kekunci <strong>F</strong>) — sayap berlipat terkembang dari sisi kereta, sayap ekor & kipas ducted muncul, tayar terlipat — bila mendarat sayap melipat rapat masuk ke dalam badan sampai tak nampak langsung. Pecut melepasi 75 km/j untuk berlepas, tahan <strong>▲ NAIK / ▼ TURUN</strong> kawal altitud sampai 65 m, membelok dengan stereng sampai terbang atas lorong bertentangan. Terbang melepasi 8 m atas plaza tol, tol tak dibayar — tapi rendah sangat langgar kanopi, perlahan bawah 62 km/j kena stall, dan mendarat kasar atau luar lebuh raya kereta rosak. Minyak pun lagi cepat habis di udara.</p></div>
             <div className="card"><h3>👻 Laluan Ghost</h3><p>Tol Gombak ke Karak Lama 66 km tengah malam — kabus tebal, GPS hilang, pontianak tepi jalan, radio hidup sendiri ke Radio Klasik, penumpang belakang misteri. Woksegan kuning pun ada.</p></div>
           </div>
         </div>
@@ -3458,13 +3493,17 @@ function App(){
           <p className="sub">Trafik — Dense/Heavy di LPT bermakna jem dari Tol Gombak.</p>
           <div className="opts">${[[16,"Sikit"],[34,"Sederhana"],[56,"Dense 🚗🚗"],[84,"Heavy 🚗🚗🚗"]].map(o=>
             html`<button key=${o[0]} className=${"opt"+(sel.traffic===o[0]?" sel":"")} onClick=${()=>setSel(s=>({...s,traffic:o[0]}))}>${o[1]}</button>`)}</div>
-          <p className="sub" style=${{marginTop:"14px"}}>Masa ${route.ghost?"(Laluan Ghost sentiasa tengah malam)":""} & cuaca</p>
+          <p className="sub" style=${{marginTop:"14px"}}>Masa ${route.ghost?"(Laluan Ghost sentiasa tengah malam, kabus tebal)":""}</p>
           <div className="opts">
             ${[["pagi","🌤️ Pagi"],["senja","🌇 Senja"],["malam","🌙 Malam"]].map(o=>
-              html`<button key=${o[0]} className=${"opt"+((route.ghost?"malam":sel.time)===o[0]?" sel":"")} disabled=${route.ghost}
+              html`<button key=${o[0]} className=${"opt"+((route.ghost?"malam":sel.time)===o[0]?" sel":"")} disabled=${route.ghost} aria-pressed=${(route.ghost?"malam":sel.time)===o[0]}
                 onClick=${()=>setSel(s=>({...s,time:o[0]}))}>${o[1]}</button>`)}
-            ${[["cerah","☀️ Cerah"],["hujan","🌧️ Hujan"]].map(o=>
-              html`<button key=${o[0]} className=${"opt"+(sel.weather===o[0]?" sel":"")} onClick=${()=>setSel(s=>({...s,weather:o[0]}))}>${o[1]}</button>`)}
+          </div>
+          <p className="sub" style=${{marginTop:"14px"}}>Cuaca — <strong>🎲 Auto</strong> ialah asal: setiap pemanduan cuaca diundi, kebanyakan cerah/mendung, hujan & ribut sekali-sekala saja. Nak kunci satu cuaca, pilih sendiri.</p>
+          <div className="opts">
+            ${WEATHERS.map(o=>
+              html`<button key=${o[0]} className=${"opt"+(sel.weather===o[0]?" sel":"")} disabled=${route.ghost} aria-pressed=${sel.weather===o[0]}
+                onClick=${()=>setSel(s=>({...s,weather:o[0]}))}>${o[1]}</button>`)}
           </div>
         </div>
 
@@ -3503,7 +3542,7 @@ function App(){
           g._world.orbitIdle=0;d.x=e.clientX;d.y=e.clientY;}}
         onPointerUp=${()=>{dragRef.current=null;}}
         onPointerCancel=${()=>{dragRef.current=null;}}></canvas>
-      ${sel.weather==="hujan"&&!route.ghost?html`<${Droplets} />`:null}
+      ${(runWeather==="hujan"||runWeather==="ribut")&&!route.ghost?html`<${Droplets} />`:null}
       ${hud.flash?html`<div style=${{position:"absolute",inset:0,background:"rgba(255,255,255,.55)",zIndex:4,pointerEvents:"none"}}></div>`:null}
       ${hud.damage>70?html`<div style=${{position:"absolute",inset:0,zIndex:4,pointerEvents:"none",
         background:"radial-gradient(circle at 50% 50%, rgba(180,20,10,0) 42%, rgba(180,20,10,.42) 100%)"}}></div>`:null}
@@ -3557,7 +3596,7 @@ function App(){
         <div className="rp-foot"><span>⛽ ${hud.fuelL.toFixed(1)}/${hud.tankL}L</span><span>🔧 ${hud.damage}%</span><span>🪙 ${hud.coins} ×${hud.combo}</span><span>💳 RM${(hud.tng||0).toFixed(2)}</span></div>
         <div className="rp-foot"><span>${route.ghost?"Tengah malam":sel.time==="senja"?"Senja":sel.time==="malam"?"Malam":"Siang"}</span>
           <b>${new Date().toLocaleTimeString("ms-MY",{hour:"2-digit",minute:"2-digit",hour12:false})}</b>
-          <span><u>Live</u> · ${route.ghost?"Kabus tebal":sel.weather==="hujan"?"Hujan · Cloudy":"Cerah"}</span></div>
+          <span><u>Live</u> · ${route.ghost?"Kabus tebal":WEATHER_LABEL[runWeather]||"Cerah"}</span></div>
       </div>
       <${Minimap} getG=${()=>G.current} nowStop=${hud.nowStop} hidden=${hudHidden} />
       <${SpeedoGauge} hud=${hud} hidden=${hudHidden} />
@@ -3632,7 +3671,7 @@ function App(){
     </div>`:null}
 
     ${paused&&screen==="drive"?html`<div className="overlay"><div className="modal">
-      <h2>⏸ Jeda</h2><p className="sub">${route.name} · ${car.name} · 🎯 ${mission.name}<br />${mission.desc}</p>
+      <h2>⏸ Jeda</h2><p className="sub">${route.name} · ${car.name} · ${route.ghost?"🌫️ Kabus tebal":WEATHER_LABEL[runWeather]} · 🎯 ${mission.name}<br />${mission.desc}</p>
       <div className="row" style=${{marginTop:"14px"}}>
         <button className="btn" onClick=${()=>setPaused(false)}>▶ SAMBUNG PANDU</button>
         <button className="btn ghostb" onClick=${()=>setShowRadio(true)}>📻 RADIO</button>
@@ -3728,7 +3767,7 @@ function App(){
       <p className="sub">🚗🚗 <strong>Simulator Pantai Timur:</strong> set trafik <strong>Dense</strong> atau <strong>Heavy</strong>, pilih LPT Pantai Timur, dan hadap jem slow-slow bermula dari Tol Gombak naik Karak. Kamera AES menyaman melebihi 110 km/j. Kumpul syiling emas untuk bengkel naik taraf.</p>
       <h3 style=${{fontSize:"26px",margin:"16px 0 8px"}}>🏅 Pencapaian sesi</h3>
       <div className="ach">${ACH.map(a=>html`<div key=${a[0]} className=${ach[a[0]]?"got":""}>${ach[a[0]]?a[1]:"🔒 "+a[1]}</div>`)}</div>
-      <p className="sub">Jom Jalan versi React (v7.0 HUD Malam · Kereta Terbang · Langgar Ada Akibat · Plaza Tol Sebenar · Dah Boleh Isi Minyak · 3D Sebenar · Pedal Realistik · Kualiti HIGH) — dibina semula dengan komponen & hooks React, enjin 3D sebenar Three.js (kamera kejar/orbit/bonet, jalan basah, hujan atas lensa, minimap & meter bulat), foto backdrop & model kereta sebenar, bunyi enjin dijana langsung, dan 51 stesen radio Malaysia strim langsung dari penyiar masing-masing (hak siaran milik stesen; frekuensi Klang Valley/bandar utama). Panel GPS ialah snapshot semakan ${GPS_AS_OF} dengan pautan Google Maps untuk trafik semasa. Tiada akaun — cuma jalan raya, destinasi dan radio sebenar. Syiling & pencapaian sesi ini sahaja. <strong>🔥 Kualiti HIGH</strong> ialah tetapan asal: resolusi penuh, jarak pandangan paling jauh, alur lampu depan, hujan berlapis, kilauan cat kereta dan butiran jalan. Tukar ke <strong>BIASA</strong> atau <strong>💻 PC Lama</strong> di menu / jeda (atau kekunci <strong>G</strong>) jika PC perlahan — kualiti juga diturunkan setahap sendiri bila FPS rendah berterusan.</p>
+      <p className="sub">Jom Jalan versi React (v7.2 Cuaca Pelbagai · HUD Malam · Kereta Terbang (sayap lipat rapat masuk badan bila mendarat) · Langgar Ada Akibat · Plaza Tol Sebenar · Dah Boleh Isi Minyak · 3D Sebenar · Pedal Realistik · Kualiti HIGH) — dibina semula dengan komponen & hooks React, enjin 3D sebenar Three.js (kamera kejar/orbit/bonet, cuaca Auto/cerah/mendung/hujan/ribut/kabus, jalan basah & titisan atas lensa masa hujan saja, minimap & meter bulat), foto backdrop & model kereta sebenar, bunyi enjin dijana langsung, dan 51 stesen radio Malaysia strim langsung dari penyiar masing-masing (hak siaran milik stesen; frekuensi Klang Valley/bandar utama). Panel GPS ialah snapshot semakan ${GPS_AS_OF} dengan pautan Google Maps untuk trafik semasa. Tiada akaun — cuma jalan raya, destinasi dan radio sebenar. Syiling & pencapaian sesi ini sahaja. <strong>🔥 Kualiti HIGH</strong> ialah tetapan asal: resolusi penuh, jarak pandangan paling jauh, alur lampu depan, hujan berlapis, kilauan cat kereta dan butiran jalan. Tukar ke <strong>BIASA</strong> atau <strong>💻 PC Lama</strong> di menu / jeda (atau kekunci <strong>G</strong>) jika PC perlahan — kualiti juga diturunkan setahap sendiri bila FPS rendah berterusan.</p>
       <button className="btn" style=${{width:"100%"}} onClick=${()=>setShowHelp(false)}>FAHAM · JOM JALAN ▶</button>
     </div></div>`:null}
 
