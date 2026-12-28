@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: jom-jalan-react
+    runtime: static
+    buildCommand: echo "Jom Jalan React static - no build step"
+    staticPublishPath: .
