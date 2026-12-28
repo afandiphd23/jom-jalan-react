@@ -487,6 +487,37 @@ kbd{background:#0d1e31;border-color:rgba(255,255,255,.24)}
  .routepanel .rp-foot{display:none}
 }
 body.lite .roundbtn,body.lite .radiopill,body.lite .routepanel,body.lite .sigbtn,body.lite .dashbtn,body.lite .autobtn{backdrop-filter:none}
+
+/* --- v8.0 Kerja, Garaj & Lumba --- */
+.carart{height:92px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:52px;background:linear-gradient(160deg,#123650,#0a1c2c);border:1px solid rgba(255,255,255,.12)}
+.carbtn.locked{opacity:.92}
+.buybtn{width:100%;margin-top:8px;background:linear-gradient(180deg,#ffd34d,#f2b705);color:#231a00;border:0;border-radius:10px;padding:10px 8px;font-weight:800;font-size:14px}
+.buybtn:disabled{opacity:.45}
+.pricetag{color:#ffd34d!important;font-weight:800}
+.jobpill{background:rgba(6,32,44,.94);border:1.5px solid var(--cyan);color:#eafcff;max-width:min(78vw,340px);text-align:right}
+.jobpill small{color:#a5f3fc}
+.jobpill b{font-size:15px;line-height:1.15}
+.jobpill span{display:block;font-size:12.5px;color:#cfeef5}
+.racepill{background:rgba(40,26,4,.94);border:1.5px solid var(--gold);color:#fff3d6;text-align:right}
+.racepill b{font-size:22px;color:#ffd34d}
+.policepill{background:rgba(20,8,30,.95);border:2px solid #ff5a3c;color:#ffe9e4;max-width:min(78vw,340px);text-align:right;animation:policeflash .55s infinite alternate}
+.policepill b{font-size:16px}
+.policepill span{display:block;font-size:12.5px}
+@keyframes policeflash{from{border-color:#ff5a3c;box-shadow:0 0 14px rgba(255,60,40,.55)}to{border-color:#4da3ff;box-shadow:0 0 14px rgba(60,140,255,.55)}}
+@media(prefers-reduced-motion:reduce){.policepill{animation:none}}
+body.lite .policepill{animation:none}
+@media(max-width:760px){.jobpill,.policepill{max-width:56vw;padding:7px 9px}.jobpill b{font-size:13px}.jobpill span{font-size:11px}}
+.phoneapps{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:12px 0}
+.phoneapp{background:rgba(16,35,56,.92);border:1.5px solid rgba(255,255,255,.16);border-radius:16px;color:var(--ink);padding:14px 10px;font-weight:800;font-size:15px}
+.phoneapp.sel{border-color:var(--cyan);background:rgba(53,208,216,.16)}
+.phoneapp small{display:block;color:var(--mut);font-weight:600;margin-top:3px}
+.txlist{list-style:none;margin:10px 0;padding:0;display:flex;flex-direction:column;gap:7px}
+.txlist li{display:flex;justify-content:space-between;gap:12px;background:rgba(255,255,255,.05);border-radius:10px;padding:9px 12px;font-size:14.5px}
+.txlist .pos{color:#7de8a8;font-weight:800;white-space:nowrap}
+.txlist .neg{color:#ff9d8a;font-weight:800;white-space:nowrap}
+.plateinput{width:100%;background:#060f1a;border:2px solid rgba(255,255,255,.25);border-radius:12px;color:#fff;font-size:22px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:12px 14px;text-align:center}
+.garajrow{display:flex;justify-content:space-between;align-items:center;gap:10px;background:rgba(255,255,255,.05);border-radius:12px;padding:10px 12px;margin-top:8px;flex-wrap:wrap}
+.bigduit{font-family:"Barlow Condensed";font-size:44px;color:#ffd34d;line-height:1}
 </style>
 </head>
 <body>
@@ -514,7 +545,13 @@ const CARS=[
  {id:"persona",name:"Proton Persona",desc:"Sedan selesa · bonet besar",top:185,accel:.98,grip:1.07,size:1.04,img:"assets/car-persona.jpg",year:"2022",body:"Sedan · 1.6L",tank:40,shape:"sedan",baru:1},
  {id:"iriz",name:"Proton Iriz",desc:"Hatchback lincah · sedap layan selekoh",top:180,accel:1.0,grip:1.12,size:.97,img:"assets/car-iriz.jpg",year:"2022",body:"Hatchback · 1.6L",tank:40,shape:"hatch",baru:1},
  {id:"viva",name:"Perodua Viva",desc:"Kecil comel · jimat minyak",top:150,accel:.8,grip:1.12,size:.88,img:"assets/car-viva.jpg",year:"2009",body:"Hatchback kompak · 1.0L",tank:36,shape:"hatch",baru:1},
- {id:"kancil",name:"Perodua Kancil",desc:"Lagenda 660 · kecil-kecil cili padi",top:140,accel:.72,grip:1.2,size:.82,img:"assets/car-kancil.jpg",year:"2003",body:"Hatchback mini · 660cc",tank:32,shape:"hatch",baru:1}
+ {id:"kancil",name:"Perodua Kancil",desc:"Lagenda 660 · kecil-kecil cili padi",top:140,accel:.72,grip:1.2,size:.82,img:"assets/car-kancil.jpg",year:"2003",body:"Hatchback mini · 660cc",tank:32,shape:"hatch",baru:1},
+ {id:"preve",name:"Proton Preve",desc:"Sedan turbo CFE · stabil",top:190,accel:1.06,grip:1.08,size:1.05,year:"2012",body:"Sedan · 1.6L turbo",tank:50,shape:"sedan",price:24000,art:"🚗"},
+ {id:"vios",name:"Toyota Vios",desc:"Sedan popular · jimat & lasak",top:185,accel:1.0,grip:1.06,size:1.0,year:"2023",body:"Sedan · 1.5L",tank:42,shape:"sedan",price:28000,art:"🚙"},
+ {id:"city",name:"Honda City",desc:"Sedan selesa · bonet luas",top:190,accel:1.08,grip:1.07,size:1.02,year:"2023",body:"Sedan · 1.5L",tank:40,shape:"sedan",price:32000,art:"🚘"},
+ {id:"x70",name:"Proton X70",desc:"SUV besar · kuasa turbo",top:195,accel:1.16,grip:.98,size:1.16,year:"2022",body:"SUV · 1.5L turbo",tank:60,shape:"suv",price:65000,art:"🛻"},
+ {id:"triton",name:"Mitsubishi Triton",desc:"Pikap 4x4 · gagah bawa barang",top:180,accel:1.05,grip:.92,size:1.2,year:"2024",body:"Pikap 4x4 · 2.4L diesel",tank:75,shape:"pickup",price:72000,art:"🛻"},
+ {id:"hilux",name:"Toyota Hilux",desc:"Pikap lagenda · tak pernah kalah",top:185,accel:1.1,grip:.93,size:1.22,year:"2024",body:"Pikap 4x4 · 2.8L diesel",tank:80,shape:"pickup",price:78000,art:"🚚"}
 ];
 const COLORS=[["Kuning Diraja","#f2b705"],["Merah Saga","#c0272d"],["Biru Laut","#1d6fb8"],["Hijau Zamrud","#0e7a5f"],["Putih Mutiara","#eef0ee"],["Hitam Pekat","#23272b"],["Oren Senja","#e86a17"],["Ungu Malam","#6b3fa0"]];
 const ROUTES=[
@@ -522,7 +559,9 @@ const ROUTES=[
  {id:"plus-penang",name:"PLUS ke Pulau Pinang",from:"Kuala Lumpur",to:"Pulau Pinang",km:370,seed:23,hills:1.0,view:"🌉 jambatan atas laut",bg:"assets/bg-penang.jpg",stops:["Kuala Lumpur","Sungai Buloh","Tapah","Sungai Perak","Plaza Tol Ipoh Utara","Kuala Kangsar","Taiping","Juru","Pulau Pinang"]},
  {id:"lpt",name:"LPT Pantai Timur",from:"Gombak, KL",to:"Kuala Terengganu",km:445,seed:37,hills:1.25,view:"⛰️ banjaran Karak & terowong",bg:"assets/bg-karak.jpg",stops:["Gombak","Genting Sempah","Temerloh","Kuantan","Chukai","Dungun","Kuala Terengganu"]},
  {id:"pan-borneo",name:"Pan Borneo Sarawak",from:"Kuching",to:"Miri",km:820,seed:53,hills:.85,view:"🌿 sungai & hutan Borneo",bg:"assets/bg-borneo.jpg",stops:["Kuching","Serian","Sri Aman","Sibu","Bintulu","Miri"]},
- {id:"ghost",name:"👻 Laluan Ghost",from:"Tol Gombak",to:"Karak Lama",km:66,seed:66,hills:1.55,ghost:true,view:"🌫️ kabus & terowong sunyi",bg:"assets/bg-karak.jpg",stops:["Tol Gombak","Terowong Genting Sempah","Genting Sempah","Bukit Berkabut","Jalan Lama Karak","Jambatan Lama","Karak Lama"]}
+ {id:"ghost",name:"👻 Laluan Ghost",from:"Tol Gombak",to:"Karak Lama",km:66,seed:66,hills:1.55,ghost:true,view:"🌫️ kabus & terowong sunyi",bg:"assets/bg-karak.jpg",stops:["Tol Gombak","Terowong Genting Sempah","Genting Sempah","Bukit Berkabut","Jalan Lama Karak","Jambatan Lama","Karak Lama"]},
+ {id:"genting",name:"Naik Genting Highlands",from:"Kuala Lumpur",to:"Genting Highlands",km:55,seed:71,hills:2.2,view:"⛰️ selekoh tajam & kabus puncak",bg:"assets/bg-karak.jpg",stops:["Kuala Lumpur","Gombak","Genting Sempah","Gohtong Jaya","Genting Highlands"]},
+ {id:"pekan-ipoh",name:"Pekan Ipoh",from:"Stesen KTM Ipoh",to:"Gunung Rapat",km:18,seed:83,hills:.35,view:"🏘️ jalan pekan & kedai kopi",bg:"assets/bg-penang.jpg",stops:["Stesen KTM Ipoh","Jalan Sultan Iskandar","Ipoh Parade","Stadium Perak","Gunung Rapat"]}
 ];
 const FUEL_PRICE=2.05; /* harga game RM/liter */
 const STATION_INFO={"Sungai Perak":{pump:5,next:"Plaza Tol Ipoh Utara",nextKm:17.4}};
@@ -547,7 +586,9 @@ const TOLLS={
    {name:"Plaza Tol Kuantan",fr:.62,fare:7.20,op:"LPT · E8"},
    {name:"Plaza Tol Gemuruh",fr:.93,fare:9.90,op:"LPT · E8"}],
  "pan-borneo":[], /* Pan Borneo Sarawak memang bebas tol */
- "ghost":[{name:"Plaza Tol Gombak Lama",fr:.04,fare:0,op:"JALAN LAMA · E8",lama:true}]
+ "ghost":[{name:"Plaza Tol Gombak Lama",fr:.04,fare:0,op:"JALAN LAMA · E8",lama:true}],
+ "genting":[{name:"Plaza Tol Gombak",fr:.14,fare:6.00,op:"E8 · Karak"}],
+ "pekan-ipoh":[] /* jalan pekan, tiada tol */
 };
 const MISSIONS=[
  {id:"santai",icon:"🌴",name:"Santai Biasa",desc:"Sampai ke destinasi dengan selamat.",reward:30},
@@ -560,7 +601,23 @@ const MISSIONS=[
  {id:"ghost",icon:"👻",name:"Berani Laluan Ghost",desc:"Tamatkan Laluan Ghost tengah malam. Jangan toleh.",reward:120},
  {id:"terbang",icon:"🛩️",name:"Raja Langit",desc:"Terbang melepasi altitud 40 meter dan tiba ke destinasi.",reward:90},
 ];
-const ACH=[["tiba","🏁 Selamat Tiba"],["misi1","🎯 Misi Pertama"],["potong10","🏎️ 10 Potongan"],["syiling20","🪙 20 Syiling"],["kombo5","🔥 Kombo ×5"],["bersih","🕊️ Tanpa Sentuhan"],["laju","💨 150 km/j"],["vw","💛 Woksegan Kuning"],["hesoyam","⚙️ Hesoyam!"],["rnr","⛽ Isi Minyak R&R"],["tol","🛂 Bayar Tol"],["ghost","👻 Jumpa Ghost"],["radio","📻 Radio Sebenar"],["terbang","🛩️ Kereta Terbang"],["tolterbang","🛂 Terbang Atas Tol"]];
+
+/* ===== KERJA & WANG (v8.0): ambil penumpang/barang di satu perhentian, hantar ke perhentian seterusnya ===== */
+const JOBS=[
+ {id:"ehailing",icon:"🚖",name:"E-Hailing",desc:"Ambil penumpang, hantar dengan selesa. Langgar selepas ambil, bayaran dipotong separuh.",base:900,fromF:.2,toF:.75,timeF:1.7,cond:"comfort"},
+ {id:"makanan",icon:"🍔",name:"Penghantaran Makanan",desc:"Makanan panas kena cepat — masa suntuk, ganjaran lumayan.",base:700,fromF:.15,toF:.6,timeF:1.15,cond:"none"},
+ {id:"parcel",icon:"📦",name:"Parcel Ekspres",desc:"Parcel rapuh — jangan langgar langsung selepas ambil.",base:1100,fromF:.25,toF:.85,timeF:1.5,cond:"nocash"},
+ {id:"ambulans",icon:"🚑",name:"Ambulans",desc:"Kes kecemasan — paling cepat, ganjaran paling besar. Siren berbunyi, trafik beri laluan.",base:2200,fromF:.1,toF:.9,timeF:1.05,cond:"none"},
+ {id:"kargo",icon:"🚛",name:"Lori Kargo",desc:"Bawa kargo berat — kekal bawah 95 km/j, lebih laju bayaran dipotong.",base:1600,fromF:.2,toF:.9,timeF:2.0,cond:"cap95"},
+ {id:"mekanik",icon:"🔧",name:"Mekanik Bergerak",desc:"Pergi baiki kereta rosak di perhentian depan, hantar alat ganti ke destinasi.",base:1000,fromF:.3,toF:.8,timeF:1.6,cond:"none"}
+];
+function jobReward(job,route){return Math.round((job.base+route.km*6)/50)*50;}
+function plateCost(text){
+  const t=(text||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
+  if(/(\d)\1\1/.test(t)||t.includes("888")||/\d$/.test(t)&&t.replace(/\D/g,"").length<=1)return 5000;
+  if(/(\d)\1/.test(t))return 1500;
+  return 200;}
+const ACH=[["tiba","🏁 Selamat Tiba"],["misi1","🎯 Misi Pertama"],["potong10","🏎️ 10 Potongan"],["syiling20","🪙 20 Syiling"],["kombo5","🔥 Kombo ×5"],["bersih","🕊️ Tanpa Sentuhan"],["laju","💨 150 km/j"],["vw","💛 Woksegan Kuning"],["hesoyam","⚙️ Hesoyam!"],["rnr","⛽ Isi Minyak R&R"],["tol","🛂 Bayar Tol"],["ghost","👻 Jumpa Ghost"],["radio","📻 Radio Sebenar"],["terbang","🛩️ Kereta Terbang"],["tolterbang","🛂 Terbang Atas Tol"],["kerja","💼 Kerja Pertama Siap"],["lumba","🏆 Menang Lumba Bot"],["polis","🚔 Lepas Polis"],["garaj","🚗 Beli Kereta Garaj"],["plat","🔢 Plat Pilihan Sendiri"]];
 const GPS_AS_OF="26 Dis 2026 · 10:52 malam MYT";
 const GPS={
  "plus-utara":{eta:"3j 11m",dist:"331 km",delay:"+7 minit",level:"Sederhana",count:34,heavy:"Sesak di Jalan Tun Abdul Razak & Lebuhraya Tebrau (JB)",note:"PLUS lancar, lengah kecil di awal perjalanan.",url:"https://www.google.com/maps/dir/?api=1&destination=3.14789%2C101.69405&origin=1.46478%2C103.75711&travelmode=driving"},
@@ -769,7 +826,9 @@ const ROUTE_META={
  "plus-penang":{code:"E1",title:"PLUS Northbound",state:"Perak"},
  "lpt":{code:"E8",title:"LPT Pantai Timur",state:"Pahang → Terengganu"},
  "pan-borneo":{code:"AH150",title:"Pan Borneo",state:"Sarawak"},
- "ghost":{code:"E8",title:"Jalan Lama Karak",state:"Pahang · 12:00am"}
+ "ghost":{code:"E8",title:"Jalan Lama Karak",state:"Pahang · 12:00am"},
+ "genting":{code:"E8",title:"Genting Highlands",state:"Selangor → Pahang"},
+ "pekan-ipoh":{code:"FT1",title:"Pekan Ipoh",state:"Perak"}
 };
 /* Cuaca: Auto ialah asal — diundi setiap pemanduan, kebanyakan cerah/mendung.
    Hujan & ribut sekali-sekala saja, bukan sepanjang masa. */
@@ -1872,7 +1931,7 @@ function createWorld3D(g,sel,quality){
     opposite.push({mesh,off:i*95+30,lane:i%2?-17.2:-23.8,speed:21+(i%3)*3.5});}
   /* kereta pemain */
   const player=makeVehicle3D(g.car.shape,COLORS[sel.color][1],
-    {size:g.car.size,plate:"VKL 2026",badge:g.car.name.replace("Perodua ","").replace("Proton ","").toUpperCase()});
+    {size:g.car.size,plate:g.plate||"VKL 2026",badge:g.car.name.replace(/^(Perodua|Proton|Toyota|Honda|Mitsubishi) /,"").toUpperCase()});
   scene.add(player);
   /* lampu depan pemain */
   const headSpots=[],headCones=[];
@@ -2139,8 +2198,8 @@ function updateWorld3D(world,g,dt,keys,sel){
   pointAt(track,playerZ,g.playerX*LAT,tmp);
   const cam=world.camera,mode=g.camMode||0;
   const portrait=world.camera.aspect<1?1.38:1;
-  const back=(mode===1?11:8.6+Math.min(2,g.speed/75)+clamp(alt*.13,0,7.5))*portrait;
-  const height=(mode===1?4.1:3.3)+(portrait>1?.55:0)+clamp(alt*.055,0,3.4);
+  const back=(mode===1?11:mode===3?12.5:mode===4?23:mode===5?11:8.6+Math.min(2,g.speed/75)+clamp(alt*.13,0,7.5))*portrait;
+  const height=(mode===1?4.1:mode===3?2.2:mode===4?17:mode===5?2.6:3.3)+(portrait>1?.55:0)+clamp(alt*.055,0,3.4);
   let desired;
   if(mode===2){ /* bonet / pemandu */
     desired=new T.Vector3(tmp.x-tmp.rx*.42+tmp.fx*.4,tmp.y+alt+1.32,tmp.z-tmp.rz*.42+tmp.fz*.4);
@@ -2153,7 +2212,7 @@ function updateWorld3D(world,g,dt,keys,sel){
     world.orbitIdle+=dt;
     if(mode===1&&g.speed>8&&world.orbitIdle>3.2)
       world.orbitAng=lerp(world.orbitAng,0,dt*1.4);
-    const ang=tmp.h+(mode===1?world.orbitAng:0);
+    const ang=tmp.h+(mode===1?world.orbitAng:mode===3?1.35:mode===5?Math.PI:0);
     const bx=Math.sin(ang),bz=-Math.cos(ang);
     desired=new T.Vector3(tmp.x-bx*back,tmp.y+alt+height,tmp.z-bz*back);
     if(!world.camInit){world.camPos.copy(desired);world.camInit=true;}
@@ -2162,7 +2221,7 @@ function updateWorld3D(world,g,dt,keys,sel){
     cam.position.copy(world.camPos);
     if(g.shake>0){cam.position.x+=(Math.random()-.5)*.22*g.shake;
       cam.position.y+=(Math.random()-.5)*.18*g.shake;}
-    const lookAhead=mode===1?2:13+Math.min(14,g.speed*.1);
+    const lookAhead=mode===1||mode===3||mode===5?0:mode===4?7:13+Math.min(14,g.speed*.1);
     cam.lookAt(tmp.x+tmp.fx*lookAhead+g.steer*2.6,
       tmp.y+alt+1.35-clamp(alt*.045,0,2.4),tmp.z+tmp.fz*lookAhead);
   }
@@ -2366,8 +2425,15 @@ function SpeedoGauge(props){
 }
 function App(){
   const [screen,setScreen]=useState("menu");
-  const [sel,setSel]=useState({car:2,color:4,route:1,traffic:34,time:"malam",weather:"auto",mission:0});
+  const [sel,setSel]=useState({car:2,color:4,route:1,traffic:34,time:"malam",weather:"auto",mission:0,mode:"santai",job:-1});
   const [wallet,setWallet]=useState(120);
+  const [duit,setDuit]=useState(30000); /* duit game RM — mula RM30,000, sesi ini sahaja */
+  const [txns,setTxns]=useState([{label:"💵 Modal mula akaun game",amt:30000}]);
+  const [owned,setOwned]=useState(()=>{const o={};CARS.forEach(c=>{if(!c.price)o[c.id]=true;});return o;});
+  const [plate,setPlate]=useState("VKL 2026");
+  const [plateDraft,setPlateDraft]=useState("VKL 2026");
+  const [showPhone,setShowPhone]=useState(false);
+  const [phoneTab,setPhoneTab]=useState("bank");
   const [upg,setUpg]=useState({enjin:0,tayar:0,tangki:0});
   const [ach,setAch]=useState({});
   const [toast,setToast]=useState(null);
@@ -2379,7 +2445,7 @@ function App(){
   const [finish,setFinish]=useState(null);
   const [count,setCount]=useState(0);
   const [runWeather,setRunWeather]=useState("cerah"); /* cuaca sebenar pemanduan ini (Auto diundi di startRun) */
-  const [hud,setHud]=useState({speed:0,fuelPct:100,fuelL:40,tankL:40,damage:0,coins:0,distKm:0,remainKm:0,pct:0,nextStop:"",nowStop:"",nextKm:0,avg:0,top:0,hits:0,elapsed:0,rnrNear:null,hesCd:0,signal:null,cruise:false,turbo:0,combo:0,steer:0,gear:"N",tng:50,tolNext:null,crash:null,flyMode:"ground",alt:0,vy:0});
+  const [hud,setHud]=useState({speed:0,fuelPct:100,fuelL:40,tankL:40,damage:0,coins:0,distKm:0,remainKm:0,pct:0,nextStop:"",nowStop:"",nextKm:0,avg:0,top:0,hits:0,elapsed:0,rnrNear:null,hesCd:0,signal:null,cruise:false,turbo:0,combo:0,steer:0,gear:"N",tng:50,tolNext:null,crash:null,flyMode:"ground",alt:0,vy:0,racePos:null,jobInfo:null,policeInfo:null,drift:0,rewinds:3});
   const [camMode,setCamMode]=useState(0);
   const [headlight,setHeadlight]=useState(true);
   const [hudHidden,setHudHidden]=useState(false);
@@ -2401,7 +2467,7 @@ function App(){
   const canvasRef=useRef(null),audioRef=useRef(null),toastTimer=useRef(null);
   const pausedRef=useRef(false),modalRef=useRef(false),intendedRef=useRef(false),attemptsRef=useRef(0),retryTimer=useRef(null),stationRef=useRef(null);
   const engineRef=useRef(null),cheatRef=useRef(""),rendererRef=useRef(null),dragRef=useRef(null),fuelTimerRef=useRef(null);
-  pausedRef.current=paused;modalRef.current=showRadio||!!rnr||!!finish||showHelp;stationRef.current=station;
+  pausedRef.current=paused;modalRef.current=showRadio||!!rnr||!!finish||showHelp||showPhone;stationRef.current=station;
   const car=CARS[sel.car],route=ROUTES[sel.route],mission=MISSIONS[sel.mission];
 
   const showToast=useCallback((title,sub,ms)=>{setToast({title,sub});clearTimeout(toastTimer.current);
@@ -2413,6 +2479,54 @@ function App(){
       "Resolusi & kesan diringankan — loading dan pemanduan lebih lancar di PC lama.",3200);},[showToast]);
   const unlock=useCallback(id=>{setAch(prev=>{if(prev[id])return prev;const a=ACH.find(x=>x[0]===id);
     if(a)setTimeout(()=>showToast("🏅 Pencapaian: "+a[1],"Teruskan memandu!",2400),50);return {...prev,[id]:true};});},[showToast]);
+
+
+  /* ---------- duit game, garaj & plat (v8.0) ---------- */
+  const addDuit=useCallback((amt,label)=>{
+    setDuit(d=>Math.max(0,d+amt));
+    setTxns(t=>[{label,amt},...t].slice(0,30));},[]);
+  const fmtRM=n=>"RM"+Math.round(n).toLocaleString("ms-MY");
+  function buyCar(i){
+    const c=CARS[i];if(!c.price||owned[c.id])return;
+    if(duit<c.price){showToast("💵 Duit tak cukup",c.name+" harga "+fmtRM(c.price)+" — baki "+fmtRM(duit)+". Buat kerja atau menang lumba dulu!",3200);return;}
+    addDuit(-c.price,"🚗 Beli "+c.name);setOwned(o=>({...o,[c.id]:true}));
+    setSel(sv=>({...sv,car:i}));unlock("garaj");
+    showToast("🚗 "+c.name+" masuk garaj!","Dibeli "+fmtRM(c.price)+" — terus dipilih untuk pemanduan seterusnya.",3400);}
+  function sellCar(id){
+    const c=CARS.find(x=>x.id===id);if(!c||!c.price||!owned[id])return;
+    const back=Math.round(c.price*.7);
+    if(car.id===id)setSel(sv=>({...sv,car:2}));
+    setOwned(o=>{const n={...o};delete n[id];return n;});
+    addDuit(back,"💰 Jual "+c.name);
+    showToast("💰 "+c.name+" dijual","Dapat balik "+fmtRM(back)+" (70% harga beli).",3000);}
+  function savePlate(){
+    const t=plateDraft.toUpperCase().replace(/[^A-Z0-9 ]/g,"").replace(/\s+/g," ").trim().slice(0,9);
+    if(t.length<3){showToast("🔢 Plat terlalu pendek","Sekurang-kurangnya 3 aksara, contoh VKL 2026.",2400);return;}
+    if(t===plate){showToast("🔢 Plat sama","Plat sekarang memang "+plate+".",2000);return;}
+    const cost=plateCost(t);
+    if(duit<cost){showToast("💵 Duit tak cukup","Plat "+t+" berharga "+fmtRM(cost)+" — plat istimewa memang mahal.",3000);return;}
+    addDuit(-cost,"🔢 Plat pilihan "+t);setPlate(t);setPlateDraft(t);unlock("plat");
+    showToast("🔢 Plat "+t+" siap!","Tertera di belakang kereta pemanduan seterusnya. Kos "+fmtRM(cost)+".",3400);}
+  const siren=useCallback(()=>{
+    const e=ensureAudio();if(!e)return;e.ctx.resume();
+    [660,880,660,880].forEach((f,i)=>{const o=e.ctx.createOscillator(),gn=e.ctx.createGain();
+      const t0=e.ctx.currentTime+i*.22;o.type="triangle";o.frequency.value=f;
+      gn.gain.setValueAtTime(.0001,t0);gn.gain.exponentialRampToValueAtTime(.05,t0+.03);
+      gn.gain.exponentialRampToValueAtTime(.0001,t0+.2);
+      o.connect(gn);gn.connect(e.ctx.destination);o.start(t0);o.stop(t0+.22);});},[]);
+  function rewind(){
+    const g=G.current;if(!g||g.finished)return;
+    if((g.rewinds||0)<=0){showToast("⏪ Undur masa habis","3 kali sahaja setiap pemanduan.",2200);return;}
+    const snaps=g.snaps||[];if(snaps.length<3){showToast("⏪ Belum boleh undur","Pandu beberapa saat dulu.",2000);return;}
+    const snap=snaps[Math.max(0,snaps.length-6)];
+    g.position=snap.position;g.playerX=snap.playerX;g.speed=Math.min(snap.speed,80);
+    g.damage=snap.damage;g.fuel=Math.max(g.fuel,snap.fuel);g.crashT=0;g.shake=0;
+    g.flyMode="ground";g.flyAlt=0;g.flyVy=0;g.rewinds--;g.snaps=snaps.slice(0,Math.max(0,snaps.length-5));
+    showToast("⏪ Undur masa 5 saat","Kembali ke sebelum kemalangan — baki undur "+g.rewinds+" kali. Trafik tak diundur.",3000);
+    pushHud(g);}
+  function takePhoto(){
+    const g=G.current;if(!g)return;g.photoFlag=true;
+    showToast("📸 Dashcam","Gambar pemandangan disimpan — semak muat turun.",2400);}
 
   /* ---------- radio ---------- */
   const playStation=useCallback(i=>{
@@ -2548,14 +2662,17 @@ function App(){
     }
     pushHud(g);
   },[showToast,flySound]);
-  const CAMNAMES=["🎥 Kamera Kejar","🔄 Kamera Orbit","🪟 Kamera Bonet"];
+  const CAMNAMES=["🎥 Kamera Kejar","🔄 Kamera Orbit","🪟 Kamera Bonet","↔️ Kamera Sisi","🛸 Kamera Drone","🔙 Kamera Depan"];
   const toggleCam=useCallback(()=>{
     const g=G.current;if(!g)return;
-    g.camMode=((g.camMode||0)+1)%3;setCamMode(g.camMode);
+    g.camMode=((g.camMode||0)+1)%6;setCamMode(g.camMode);
     if(g._world){g._world.camInit=false;g._world.orbitAng=0;g._world.orbitIdle=0;}
-    showToast(CAMNAMES[g.camMode],
+    showToast(CAMNAMES[g.camMode]+" ("+(g.camMode+1)+"/6)",
       g.camMode===1?"Seret skrin untuk pusing keliling kereta — lepas 3 saat, kamera balik sendiri ke belakang.":
       g.camMode===2?"Pandangan dari tempat pemandu — nampak jalan saja, macam pandu sebenar.":
+      g.camMode===3?"Pandangan sisi — tengok kereta meluncur dari tepi jalan.":
+      g.camMode===4?"Drone dari atas — nampak laluan, trafik dan plaza tol dari udara.":
+      g.camMode===5?"Kamera depan menghadap kereta — nampak muka kereta dan plat "+(g.plate||"")+".":
       "Kamera kejar belakang kereta, macam gambar tu.",2600);
   },[showToast]);
 
@@ -2596,6 +2713,24 @@ function App(){
     const r=ROUTES[routeIdx!=null?routeIdx:sel.route],c=car;
     const w=pickWeather(sel.weather,r.ghost);setRunWeather(w);
     const track=buildTrack(r,sel.traffic);
+    /* lumba bot: 5 lawan bermula di depan, kelajuan berbeza */
+    const rivals=[];
+    if(sel.mode==="lumba"&&!r.ghost){
+      const rCols=["#c0272d","#1d6fb8","#f2b705","#7a4a8c","#0e7a5f"];
+      for(let i=0;i<5;i++){
+        const rv={type:"car",z:(0.012+i*0.011)*track.finishZ,x:[-.55,0,.55,0,-.55][i],
+          sp:.60+i*.03,color:rCols[i],hogger:false,w:.62,passed:false,hitCd:0,livery:i%5,rival:true,rivalDone:false};
+        track.traffic.push(rv);rivals.push(rv);}}
+    /* kerja: checkpoint ambil & hantar ikut perhentian laluan */
+    let jobState=null;
+    if(sel.job>=0&&JOBS[sel.job]&&!r.ghost){
+      const jd=JOBS[sel.job],stops=track.stops,n=stops.length;
+      let pi=clamp(Math.round(jd.fromF*(n-1)),1,n-2);
+      let di=clamp(Math.round(jd.toF*(n-1)),pi+1,n-1);
+      const distU=stops[di].z-stops[pi].z;
+      jobState={def:jd,stage:"pickup",pickZ:stops[pi].z,dropZ:stops[di].z,
+        pickName:stops[pi].name,dropName:stops[di].name,reward:jobReward(jd,r),
+        deadline:null,timeBudget:(stops[di].z/2100)*jd.timeF+25,hitsAtPickup:0,overCap:false,result:null};}
     imgFor(r.id==="plus-penang"?"bg-penang":r.id==="pan-borneo"?"bg-borneo":(r.id==="lpt"||r.ghost)?"bg-karak":"bg-plus");
     imgFor("palm");imgFor("backdrop");
     G.current={track,route:r,car:c,weather:w,position:0,playerX:.92,speed:0,steer:0,steerDrag:false,skyOff:0,runId:Date.now()+Math.random(),camMode:0,avgSpeed:0,cruiseSpeed:cruiseSpd,
@@ -2604,14 +2739,16 @@ function App(){
       tng:50,tolPaid:0,tolCount:0,
       ghostSeen:0,vwSeen:false,shake:0,flash:0,count:3,finished:false,lastToast:0,passenger:false,
       crashCd:0,scrapeCd:0,scrapeSndCd:0,crashT:0,crashDir:1,crashLabel:"",sparks:0,sparkSide:1,pullDir:1,limpWarned:false,
-      flyMode:"ground",flyAlt:0,flyVy:0,wingT:0,flyTime:0,maxAlt:0,tolFlown:0,stallCd:0,prevZone:"",tunnelCd:0,landWarned:false};
+      flyMode:"ground",flyAlt:0,flyVy:0,wingT:0,flyTime:0,maxAlt:0,tolFlown:0,stallCd:0,prevZone:"",tunnelCd:0,landWarned:false,
+      plate,mode:sel.mode,rivals,job:jobState,police:{state:"none",timer:0,slowT:0,cool:0},speedingT:0,
+      snaps:[],snapT:0,rewinds:3,drift:0,photoFlag:false};
     keys.current={gas:false,brake:false,gasAmt:0,brakeAmt:0,left:false,right:false,climb:false,descend:false};
     if(fuelTimerRef.current){clearInterval(fuelTimerRef.current);fuelTimerRef.current=null;}setFueling(null);
     setFinish(null);setRnr(null);setPaused(false);setCount(3);setCamMode(0);pushHud(G.current);setScreen("drive");
     ensureAudio();if(engineRef.current)engineRef.current.ctx.resume();
     if(r.ghost){showToast("👻 Laluan Ghost — 12:00 tengah malam","Tol Gombak ke Karak Lama. GPS signal hilang… jangan toleh belakang.",4200);
       const idx=STATIONS.findIndex(s=>s.name==="Radio Klasik");setTimeout(()=>playStation(idx),600);}
-    else showToast(r.name,r.from+" → "+r.to+" · "+r.km+" km · "+WEATHER_LABEL[w]+(sel.weather==="auto"?" (Auto)":"")+" · 🎯 "+mission.name+" · ⛽ tangki 68% — singgah R&R isi minyak, gais!"+((TOLLS[r.id]||[]).length?" · 🛂 baki eWallet RM50 untuk plaza tol.":" · 🛂 laluan bebas tol.")+" · 🛩️ tekan TERBANG (F) untuk terbang!",4200);
+    else showToast(r.name,r.from+" → "+r.to+" · "+r.km+" km · "+WEATHER_LABEL[w]+(sel.weather==="auto"?" (Auto)":"")+" · 🎯 "+mission.name+(sel.mode==="lumba"?" · 🏁 LUMBA 5 lawan bot — potong semua!":"")+(jobState?" · "+jobState.def.icon+" Kerja "+jobState.def.name+": ambil di "+jobState.pickName+", hantar ke "+jobState.dropName+" ("+fmtRM(jobState.reward)+").":"")+" · ⛽ tangki 68% — singgah R&R isi minyak, gais!"+((TOLLS[r.id]||[]).length?" · 🛂 baki eWallet RM50 untuk plaza tol.":" · 🛂 laluan bebas tol.")+" · 🛩️ tekan TERBANG (F) untuk terbang!",5200);
   }
   function finishRun(g){
     g.finished=true;unlock("tiba");
@@ -2631,13 +2768,21 @@ function App(){
     if(ok)unlock("misi1");
     const reward=ok?mission.reward:0;
     const earned=g.coins+reward-g.aes*15;
+    let racePos=null,racePrize=0;
+    if(g.mode==="lumba"&&g.rivals&&g.rivals.length){
+      racePos=1+g.rivals.filter(rv=>rv.rivalDone||rv.z>g.position).length;
+      racePrize=[8000,5000,3000,1500,800,400][racePos-1]||0;
+      if(racePrize>0)addDuit(racePrize,"🏁 Lumba bot — tempat ke-"+racePos);
+      if(racePos===1)unlock("lumba");}
     setWallet(w=>Math.max(0,w+earned));
     const stars=g.hits===0&&g.damage<10?3:g.hits<=2?2:1;
     setFinish({ok,reward,earned,stars,time:g.elapsed,score:Math.round(g.score),overtakes:g.overtakes,
       hits:g.hits,coins:g.coins,bestCombo:g.bestCombo,aes:g.aes,damage:Math.round(g.damage),
       repairs:g.repairs,rnrStops:g.rnrStops,vw:g.vwSeen,ghost:g.ghostSeen,fuelPct:Math.round(fuelPct),top:Math.round(g.topReached),
       tolCount:g.tolCount||0,tolPaid:g.tolPaid||0,tng:g.tng!=null?g.tng:50,
-      maxAlt:Math.round(g.maxAlt||0),tolFlown:g.tolFlown||0,flyTime:Math.round(g.flyTime||0)});
+      maxAlt:Math.round(g.maxAlt||0),tolFlown:g.tolFlown||0,flyTime:Math.round(g.flyTime||0),
+      racePos,racePrize,drift:Math.round(g.drift||0),
+      jobResult:g.job?(g.job.result||"belum siap"):(null)});
     if(engineRef.current)engineRef.current.gain.gain.value=0;
   }
   const finishRef=useRef(finishRun);finishRef.current=finishRun;
@@ -2695,10 +2840,18 @@ function App(){
         try{
           updateWorld3D(g._world,g,pausedRef.current||modalRef.current?0:dt,keys.current,sel);
           renderer.render(g._world.scene,g._world.camera);window.__jj3d={renderer,world:g._world,g};
+          if(g.photoFlag){g.photoFlag=false;
+            try{canvas.toBlob(b=>{if(!b)return;const a=document.createElement("a");
+              a.href=URL.createObjectURL(b);a.download="jom-jalan-dashcam.png";a.click();
+              setTimeout(()=>URL.revokeObjectURL(a.href),4000);},"image/png");}catch(e){}}
         }catch(e){ /* jangan biar skrin hitam */
           if(!g._errShown){g._errShown=true;
             showToast("⚠️ Grafik 3D terganggu","Cuba turunkan kualiti (kekunci G) atau muat semula.",4000);}}
-      }else draw(ctx,canvas.width,canvas.height,g);
+      }else{draw(ctx,canvas.width,canvas.height,g);
+        if(g.photoFlag){g.photoFlag=false;
+          try{canvas.toBlob(b=>{if(!b)return;const a=document.createElement("a");
+            a.href=URL.createObjectURL(b);a.download="jom-jalan-dashcam.png";a.click();
+            setTimeout(()=>URL.revokeObjectURL(a.href),4000);},"image/png");}catch(e){}}}
       if(now-hudLast>180){hudLast=now;pushHud(g);}
       const e=engineRef.current;
       if(e){const on=!pausedRef.current&&!g.finished;
@@ -2731,7 +2884,17 @@ function App(){
       gear:(g.flyAlt||0)>1?"✈":g.speed<1?"N":g.speed<40?"D2":g.speed<70?"D3":g.speed<100?"D4":g.speed<135?"D5":"D6",
       flyMode:g.flyMode||"ground",alt:Math.round(g.flyAlt||0),vy:Math.round((g.flyVy||0)*10)/10,
       tng:g.tng!=null?g.tng:50,tolNext,
-      crash:g.crashT>0?g.crashLabel:(Math.abs(g.playerX)>1.09&&g.speed>10?"⚠️ BERGESEL PENGHADANG BESI!":null)});
+      crash:g.crashT>0?g.crashLabel:(Math.abs(g.playerX)>1.09&&g.speed>10?"⚠️ BERGESEL PENGHADANG BESI!":null),
+      racePos:(g.mode==="lumba"&&g.rivals&&g.rivals.length)?(1+g.rivals.filter(rv=>rv.rivalDone||rv.z>g.position).length):null,
+      jobInfo:(()=>{const j=g.job;if(!j||j.stage==="done"||j.stage==="failed")return null;
+        const targetZ=j.stage==="pickup"?j.pickZ:j.dropZ;
+        const kmLeft=Math.max(0,(targetZ-g.position)/g.track.finishZ*g.route.km);
+        const tLeft=j.deadline!=null?Math.max(0,Math.ceil(j.deadline-g.elapsed)):null;
+        return {icon:j.def.icon,name:j.def.name,stage:j.stage,
+          place:j.stage==="pickup"?j.pickName:j.dropName,kmLeft:Math.round(kmLeft*10)/10,
+          reward:j.reward,tLeft};})(),
+      policeInfo:(g.police&&g.police.state==="chase")?{timer:Math.ceil(g.police.timer),slow:Math.round(g.police.slowT*10)/10}:null,
+      drift:Math.round(g.drift||0),rewinds:g.rewinds!=null?g.rewinds:3});
   }
   function update(g,dt){
     const k=keys.current,c=g.car;
@@ -2901,7 +3064,13 @@ function App(){
       if(relP>0&&relP<3200&&Math.abs(t.x-g.playerX)<.36){
         const want=clamp((g.speed/230)/Math.max(t.sp,.05),0,1);
         tf=Math.min(tf,relP<750?Math.min(tf,want):Math.min(tf,.25+.75*want));}
-      t.z+=t.sp*3600*dt*tf;if(t.z>g.track.finishZ+4000)t.z-=g.track.finishZ;
+      t.z+=t.sp*3600*dt*tf;
+      if(t.rival&&t.z>=g.track.finishZ)t.rivalDone=true;
+      if(t.z>g.track.finishZ+4000)t.z-=g.track.finishZ;
+      /* ambulans: trafik di depan beri laluan ke kiri */
+      if(g.job&&g.job.def.id==="ambulans"&&g.job.stage==="drop"&&!t.rival){
+        const dzA=t.z-playerZ;
+        if(dzA>0&&dzA<6500)t.x=lerp(t.x,-.55,Math.min(1,dt*1.6));}
       if(t.yawT>0)t.yawT-=dt;
       if(t.hitCd>0)t.hitCd-=dt;
       const rel=t.z-playerZ,tKmh=t.sp*230;
@@ -3055,6 +3224,72 @@ function App(){
           showToast("🛑 Palang tol belum terbuka",
             "Perlahan sampai bawah "+(lane.maxSpeed+6)+" km/j di lorong "+lane.name+" — pembaca akan kesan kad/tag anda.",3200);}}
     });
+
+    /* ===== KERJA & WANG: ambil di checkpoint, hantar, dibayar duit game ===== */
+    {
+      const j=g.job;
+      if(j&&j.stage!=="done"&&j.stage!=="failed"){
+        if(j.deadline==null)j.deadline=g.elapsed+j.timeBudget;
+        const targetZ=j.stage==="pickup"?j.pickZ:j.dropZ;
+        if(j.stage==="drop"&&j.def.cond==="cap95"&&g.speed>95&&!j.overCap){
+          j.overCap=true;
+          showToast("🚛 Kargo bergoyang!","Lebih 95 km/j — bayaran kargo dipotong separuh.",2800);}
+        if(playerZ>=targetZ-300&&(g.flyAlt||0)<3){
+          if(j.stage==="pickup"){
+            j.stage="drop";j.hitsAtPickup=g.hits;g.score+=50;
+            if(j.def.id==="ambulans")siren();
+            showToast(j.def.icon+" "+(j.def.id==="ehailing"?"Penumpang naik!":j.def.id==="ambulans"?"Pesakit diambil — siren on!":"Barang diambil!")+" di "+j.pickName,
+              "Hantar ke "+j.dropName+" sebelum masa tamat — ganjaran "+fmtRM(j.reward)+"."+(j.def.cond==="comfort"?" Pandu selesa, jangan langgar.":j.def.cond==="nocash"?" Parcel rapuh, jangan langgar.":j.def.cond==="cap95"?" Kekal bawah 95 km/j.":""),4200);
+          }else{
+            let pay=j.reward,note="";
+            if((j.def.cond==="comfort"||j.def.cond==="nocash")&&g.hits>j.hitsAtPickup){pay=Math.round(pay/2);note=" Bayaran dipotong separuh sebab ada langgaran.";}
+            if(j.def.cond==="cap95"&&j.overCap){pay=Math.round(pay/2);note=" Bayaran dipotong separuh sebab lebih 95 km/j.";}
+            j.stage="done";j.result="siap · +"+fmtRM(pay);
+            addDuit(pay,j.def.icon+" Kerja "+j.def.name+" siap");
+            unlock("kerja");g.score+=150;
+            showToast("💵 Kerja siap! +"+fmtRM(pay),
+              j.def.name+" dihantar ke "+j.dropName+"."+note+" Semak baki di telefon 📱 Bank.",4600);
+          }
+        }else if(playerZ>targetZ+4200){
+          j.stage="failed";j.result="terlepas checkpoint";
+          showToast("💼 Kerja terlepas","Checkpoint "+(j.stage==="pickup"?j.pickName:j.dropName)+" dah lepas — tiada bayaran kali ini.",3600);
+        }else if(g.elapsed>j.deadline){
+          j.stage="failed";j.result="masa tamat";
+          showToast("⏰ Masa kerja tamat",j.def.name+" tak sempat — pelanggan batalkan. Cuba kerja lain di setup.",3600);
+        }
+      }
+    }
+    /* ===== POLIS: laju sangat atau AES berulang = dikejar; perlahan untuk lepas ===== */
+    if(!g.route.ghost&&g.police){
+      const pol=g.police;
+      if(pol.cool>0)pol.cool-=dt;
+      if(pol.state==="none"){
+        if(g.speed>145&&(g.flyAlt||0)<3)g.speedingT=(g.speedingT||0)+dt;
+        else g.speedingT=Math.max(0,(g.speedingT||0)-dt*2);
+        if(g.elapsed>8&&pol.cool<=0&&((g.speedingT||0)>3.5||g.aes-(g.aesChaseBase||0)>=2)){
+          pol.state="chase";pol.timer=18;pol.slowT=0;g.speedingT=0;g.aesChaseBase=g.aes;
+          siren();if(navigator.vibrate)navigator.vibrate([80,60,80]);
+          showToast("🚔 Polis mengejar!","Memandu "+Math.round(g.speed)+" km/j — perlahan bawah 110 km/j selama 3 saat untuk lepas, atau kena saman RM300 dalam masa 18 saat.",4600);
+        }
+      }else{
+        pol.timer-=dt;
+        if(g.speed<110)pol.slowT+=dt;else pol.slowT=Math.max(0,pol.slowT-dt);
+        if(pol.slowT>=3){
+          pol.state="none";pol.cool=45;g.aesChaseBase=g.aes;g.score+=100;unlock("polis");
+          showToast("🚔 Lepas polis! +100 markah","Dah perlahan bawah had laju — polis berhenti mengejar. Pandu cermat lepas ni.",3800);
+        }else if(pol.timer<=0){
+          pol.state="none";pol.cool=45;g.aesChaseBase=g.aes;
+          addDuit(-300,"🚔 Saman polis — memandu laju");
+          showToast("🚔 Kena saman RM300","Polis tahan tepi jalan — RM300 ditolak dari duit game. Semak telefon 📱 Bank.",4200);
+        }
+      }
+    }
+    /* drift & snapshot undur masa */
+    if(Math.abs(g.steer)>.72&&g.speed>72&&(g.flyAlt||0)<.5){g.drift=(g.drift||0)+dt*g.speed/9;g.score+=dt*9;}
+    g.snapT=(g.snapT||0)+dt;
+    if(g.snapT>=1){g.snapT=0;g.snaps=g.snaps||[];
+      g.snaps.push({position:g.position,playerX:g.playerX,speed:g.speed,damage:g.damage,fuel:g.fuel});
+      if(g.snaps.length>9)g.snaps.shift();}
     /* R&R terlepas */
     g.track.stops.forEach((s,i)=>{if(i>0&&i<g.track.stops.length-1&&!s.visited&&g.position>s.z+3400)s.visited=true;});
     if(g.position>=g.track.finishZ)finishRef.current(g);
@@ -3219,7 +3454,7 @@ function App(){
       ctx.fillStyle="rgba(223,233,242,.35)";
       ctx.beginPath();ctx.ellipse(0,-pw*.34,pw*.28*pr,pw*.32*pr,0,0,7);ctx.fill();}
     drawVehicle(ctx,0,0,pw,g.car.shape,COLORS[sel.color][1],
-      {brake:keys.current.brake,signal:g.signal,plate:"VKL 2026",badge:g.car.name.replace("Perodua ","").replace("Proton ","").toUpperCase(),
+      {brake:keys.current.brake,signal:g.signal,plate:g.plate||"VKL 2026",badge:g.car.name.replace(/^(Perodua|Proton|Toyota|Honda|Mitsubishi) /,"").toUpperCase(),
        smoke:g.damage>45,passenger:g.passenger,detail:q.detail,night:time!=="pagi",
        shadow:1});
     ctx.restore();
@@ -3327,6 +3562,9 @@ function App(){
       if(k==="l"&&!e.repeat&&screen==="drive")toggleHeadlight();
       if(k==="v"&&!e.repeat&&screen==="drive")setHudHidden(v=>!v);
       if(k==="u"&&!e.repeat&&screen==="drive")cycleWeather();
+      if(k==="b"&&!e.repeat&&screen==="drive")rewind();
+      if(k==="n"&&!e.repeat&&screen==="drive")takePhoto();
+      if(k==="m"&&!e.repeat)setShowPhone(v=>!v);
       if(k==="r")stepRadio(e.shiftKey?-1:1);
       if(k==="t")setShowRadio(v=>!v);
       if(k==="p"||k==="escape"){if(screen==="drive")setPaused(v=>!v);}
@@ -3456,20 +3694,21 @@ function App(){
         <img className="bg" src="assets/poster-real.jpg" fetchpriority="high" decoding="async" alt="Lebuh raya Malaysia dengan kereta dan pokok sawit" />
         <div className="shade"></div>
         <div className="in">
-          <span className="badge">⚛️ v7.4 🙌 Untuk Semua · 🌦️ Cuaca Senang Jumpa · 🌙 HUD Malam · 🛩️ Sayap Tutup Rapat · 🛩️ Kereta Terbang · 🛂 Plaza Tol Sebenar · drfendi studio ${quality==="high"?"· 🔥 KUALITI HIGH":""}</span>
+          <span className="badge">⚛️ v8.0 💼 Kerja, Garaj & Lumba · 🚖 E-Hailing & Ambulans · 🏁 Lumba 5 Bot · 🚔 Polis & Saman · 📱 Telefon Dalam Game · 🌦️ Cuaca Senang Jumpa · 🛩️ Kereta Terbang · drfendi studio ${quality==="high"?"· 🔥 KUALITI HIGH":""}</span>
           <h1>Jom <span>Jalan</span></h1>
-          <p>Redesign <strong>HUD Malam</strong> ikut gambar tu — minimap bulat atas kiri, pill radio Era FM atas tengah, meter bulat putih atas kanan, panel laluan E1 PLUS Northbound, stereng & pedal cyan. Simulator pemanduan santai Malaysia dalam <strong>3D sebenar</strong> — kereta bergerak dengan kamera kejar macam gambar tu: cuaca tak lagi hujan sepanjang masa — 🎲 Auto undi cerah, mendung, kabus, hujan atau ribut setiap pemanduan (pilih di bar 🌦️ CUACA besar di bawah ni, atas sekali setup, atau tukar terus masa pandu dengan butang cuaca atas HUD / kekunci U), jalan basah berkilat & titisan atas lensa bila hujan saja, penghadang besi, papan hijau R&R, minimap & meter bulat. 15 model kereta, 5 laluan termasuk 👻 Laluan Ghost, 51 stesen radio sebenar, ⛽ <strong>dah boleh isi minyak, gais!</strong> Singgah R&R Sungai Perak Pump 5, tekan +10 L atau Fill tank — dan sekarang 🛂 <strong>plaza tol sebenar</strong>: perlahan masuk lorong Touch 'n Go, RFID atau SmartTAG, palang naik, baki eWallet ditolak. Dan sekarang 💥 <strong>langgar ada akibat</strong>: sondol kereta, bergesel penghadang besi sampai percikan api, rempuh pulau & palang tol, langgar kon sampai terpelanting — kelajuan jatuh, kereta rosak, enjin nazak kalau teruk sangat. Paling baharu 🛩️ <strong>kereta terbang</strong>: tekan TERBANG, sayap terkembang dari sisi kereta, pecut 75 km/j dan berlepas — terbang atas jem dan plaza tol sampai 65 meter, lepas tu mendarat semula atas lebuh raya.</p>
+          <p>Redesign <strong>HUD Malam</strong> ikut gambar tu — minimap bulat atas kiri, pill radio Era FM atas tengah, meter bulat putih atas kanan, panel laluan E1 PLUS Northbound, stereng & pedal cyan. Simulator pemanduan santai Malaysia dalam <strong>3D sebenar</strong> — kereta bergerak dengan kamera kejar macam gambar tu: cuaca tak lagi hujan sepanjang masa — 🎲 Auto undi cerah, mendung, kabus, hujan atau ribut setiap pemanduan (pilih di bar 🌦️ CUACA besar di bawah ni, atas sekali setup, atau tukar terus masa pandu dengan butang cuaca atas HUD / kekunci U), jalan basah berkilat & titisan atas lensa bila hujan saja, penghadang besi, papan hijau R&R, minimap & meter bulat. 21 model kereta, 7 laluan termasuk 👻 Laluan Ghost, Genting Highlands & Pekan Ipoh, 51 stesen radio sebenar, ⛽ <strong>dah boleh isi minyak, gais!</strong> Singgah R&R Sungai Perak Pump 5, tekan +10 L atau Fill tank — dan sekarang 🛂 <strong>plaza tol sebenar</strong>: perlahan masuk lorong Touch 'n Go, RFID atau SmartTAG, palang naik, baki eWallet ditolak. Dan sekarang 💥 <strong>langgar ada akibat</strong>: sondol kereta, bergesel penghadang besi sampai percikan api, rempuh pulau & palang tol, langgar kon sampai terpelanting — kelajuan jatuh, kereta rosak, enjin nazak kalau teruk sangat. Paling baharu 🛩️ <strong>kereta terbang</strong>: tekan TERBANG, sayap terkembang dari sisi kereta, pecut 75 km/j dan berlepas — terbang atas jem dan plaza tol sampai 65 meter, lepas tu mendarat semula atas lebuh raya. <strong>v8.0</strong> tambah ekonomi game: mula dengan <strong>RM30,000 duit game</strong>, buat <strong>kerja</strong> (e-hailing, makanan, parcel, ambulans, kargo, mekanik) untuk tambah duit, <strong>beli kereta baharu</strong> di garaj (Preve, Vios, City, X70, Triton, Hilux) dan <strong>plat pilihan sendiri</strong>, <strong>lumba 5 lawan bot</strong>, awas <strong>polis mengejar</strong> kalau laju sangat, 2 laluan baharu (<strong>Genting Highlands</strong> & <strong>Pekan Ipoh</strong>), 6 kamera, undur masa 5 saat, dan <strong>telefon dalam game</strong> untuk bank, garaj dan plat. Tiada duit sebenar — semua dalam sesi ini.</p>
           <div className="row">
             <button className="btn" onClick=${()=>setScreen("setup")}>🚗 PEMANDUAN BAHARU</button>
             <button className="btn ghostb" onClick=${()=>setShowRadio(true)}>📻 RADIO 51 STESEN</button>
             <button className="btn ghostb" onClick=${()=>setShowHelp(true)}>❓ CARA MAIN</button>
+            <button className="btn ghostb" onClick=${()=>setShowPhone(true)}>📱 TELEFON · BANK & GARAJ</button>
             <span className="qseg" role="group" aria-label="Kualiti grafik">
               <span className="qlab">🎨 KUALITI</span>
               <button className=${quality==="lite"?"sel":""} aria-pressed=${quality==="lite"} onClick=${()=>pickQuality("lite")}>💻 PC LAMA</button>
               <button className=${quality==="biasa"?"sel":""} aria-pressed=${quality==="biasa"} onClick=${()=>pickQuality("biasa")}>BIASA</button>
               <button className=${quality==="high"?"sel highbtn":""} aria-pressed=${quality==="high"} onClick=${()=>pickQuality("high")}>🔥 HIGH</button>
             </span>
-            <span className="wallet">🪙 ${wallet} syiling</span>
+            <span className="wallet">💵 ${fmtRM(duit)} · 🪙 ${wallet} syiling</span>
           </div>
           <div className="wxbar" role="group" aria-label="Pilih cuaca di sini">
             <span className="wxlab">🌦️ CUACA <small>— pilih di sini 👇</small></span>
@@ -3499,12 +3738,15 @@ function App(){
         </div>
         <div className="sec"><h2>Kenapa <span>best</span>?</h2>
           <div className="grid">
-            <div className="card"><h3>🎥 3D Sebenar</h3><p>Kereta bergerak dalam dunia 3D — badan bergolek masa membelok, roda berpusing, suspensi melantun di bahu jalan, semburan tayar masa hujan. Tekan <strong>C</strong> untuk kamera Kejar → Orbit (seret skrin pusing keliling kereta) → Bonet.</p></div>
+            <div className="card"><h3>🎥 3D Sebenar</h3><p>Kereta bergerak dalam dunia 3D — badan bergolek masa membelok, roda berpusing, suspensi melantun di bahu jalan, semburan tayar masa hujan. Tekan <strong>C</strong> untuk 6 kamera: Kejar → Orbit (seret skrin pusing keliling kereta) → Bonet → Sisi → Drone → Depan.</p></div>
             <div className="card"><h3>🚦 Jem Pantai Timur</h3><p>Set trafik Dense atau Heavy di LPT — hadap jem slow-slow dari Tol Gombak naik Karak, lengkap lane hogger. Hon suruh dia beri laluan… atau langgar saja, tapi kereta pun rosak. ⚙️ HESOYAM auto repair.</p></div>
             <div className="card"><h3>⛽ Dah Boleh Isi Minyak!</h3><p>Minyak berkurang macam drive sebenar. Berhenti di R&R — contohnya <strong>R&R Sungai Perak Pump 5</strong> di laluan Pulau Pinang — tengok liter tangki (cth 44.8 / 45 L), tekan <strong>+10 L</strong> atau <strong>Fill tank</strong>, pump berjalan sampai klik penuh. Lepas tu Plaza Tol Ipoh Utara 17.4 km di depan. Bengkel, makan & rehat pun ada.</p></div>
             <div className="card"><h3>🛂 Plaza Tol Sebenar</h3><p>Skudai, Ayer Keroh, Sungai Besi, Jalan Duta, Ipoh Utara, Juru, Gombak, Temerloh, Kuantan & Gemuruh — kanopi bernama, pondok tol, kon, papan kadar LED dan palang berbelang. Papan amaran 1 km & 500 m: pilih lorong <strong>Touch 'n Go</strong> (perlahan habis), <strong>RFID</strong> atau <strong>SmartTAG</strong> (lancar 30 km/j), dengar bip, tengok palang naik dan baki eWallet RM50 ditolak. Pan Borneo bebas tol — macam sebenar.</p></div>
             <div className="card"><h3>💥 Langgar Ada Akibat</h3><p>Sondol belakang lori, bergesel sisi masa memotong, langgar penghadang besi sampai percikan api beterbangan, rempuh pulau & palang tol, langgar kon sampai terpelanting — semua jadi apa: dentuman, kereta terpelanting, kelajuan jatuh, kerosakan naik, stereng menarik sebelah, dan enjin nazak 58 km/j kalau kerosakan cecah 85%. ⚙️ HESOYAM atau bengkel R&R untuk baiki.</p></div>
             <div className="card"><h3>🛩️ Kereta Terbang</h3><p>Tekan butang <strong>🛩️ TERBANG</strong> (atau kekunci <strong>F</strong>) — sayap berlipat terkembang dari sisi kereta, sayap ekor & kipas ducted muncul, tayar terlipat — bila mendarat sayap melipat rapat masuk ke dalam badan sampai tak nampak langsung. Pecut melepasi 75 km/j untuk berlepas, tahan <strong>▲ NAIK / ▼ TURUN</strong> kawal altitud sampai 65 m, membelok dengan stereng sampai terbang atas lorong bertentangan. Terbang melepasi 8 m atas plaza tol, tol tak dibayar — tapi rendah sangat langgar kanopi, perlahan bawah 62 km/j kena stall, dan mendarat kasar atau luar lebuh raya kereta rosak. Minyak pun lagi cepat habis di udara.</p></div>
+            <div className="card"><h3>💼 Kerja & Wang</h3><p>Mula dengan <strong>RM30,000 duit game</strong>. Pilih kerja di setup — 🚖 e-hailing, 🍔 makanan, 📦 parcel, 🚑 ambulans (siren, trafik beri laluan), 🚛 kargo bawah 95 km/j, 🔧 mekanik — ambil di satu perhentian, hantar ke perhentian seterusnya sebelum masa tamat, duit masuk bank telefon. Langgar atau laju sangat, bayaran dipotong.</p></div>
+            <div className="card"><h3>🏁 Lumba & 🚔 Polis</h3><p>Mod <strong>Lumba</strong>: 5 lawan bot bermula di depan, kedudukan P1–P6 hidup di HUD, hadiah sampai RM8,000. Tapi awas — lebih 145 km/j lama-lama atau kena AES dua kali, <strong>polis mengejar</strong>: perlahan bawah 110 untuk lepas, kalau tidak saman RM300.</p></div>
+            <div className="card"><h3>🚗 Garaj & Plat</h3><p>21 kereta — 15 asal percuma, 6 baharu untuk dibeli dengan duit kerja: Preve RM24k, Vios RM28k, City RM32k, X70 RM65k, Triton RM72k, Hilux RM78k. Jual balik 70% di telefon. <strong>Plat pilihan sendiri</strong> pun boleh — plat istimewa macam 888 memang mahal, dan plat tertera di belakang kereta.</p></div>
             <div className="card"><h3>👻 Laluan Ghost</h3><p>Tol Gombak ke Karak Lama 66 km tengah malam — kabus tebal, GPS hilang, pontianak tepi jalan, radio hidup sendiri ke Radio Klasik, penumpang belakang misteri. Woksegan kuning pun ada.</p></div>
           </div>
         </div>
@@ -3528,13 +3770,22 @@ function App(){
           </div>
         </div>
         <div className="sec"><h2>1 · Pilih <span>Kereta</span></h2>
-          <p className="sub">15 model sebenar — foto model asal. ${car.name} · ${car.body} · ${car.year} · tangki ${car.tank}L · maks ${car.top} km/j</p>
+          <p className="sub">21 model — 15 asal dengan foto model, 6 baharu di garaj untuk dibeli dengan duit game (baki ${fmtRM(duit)}). ${car.name} · ${car.body} · ${car.year} · tangki ${car.tank}L · maks ${car.top} km/j · plat ${plate}</p>
           <div className="cars">
-            ${CARS.map((c,i)=>html`<button key=${c.id} className=${"carbtn"+(sel.car===i?" sel":"")} onClick=${()=>setSel(s=>({...s,car:i}))} aria-pressed=${sel.car===i}>
-              ${c.baru?html`<span className="newtag">BARU</span>`:null}
-              <img src=${c.img} alt=${"Foto "+c.name} loading="lazy" decoding="async" />
-              <b>${c.name}</b><small>${c.desc}</small><small>${c.year} · ${c.top} km/j</small>
-            </button>`)}
+            ${CARS.map((c,i)=>owned[c.id]
+              ?html`<button key=${c.id} className=${"carbtn"+(sel.car===i?" sel":"")} onClick=${()=>setSel(s=>({...s,car:i}))} aria-pressed=${sel.car===i}>
+                ${c.baru||c.price?html`<span className="newtag">${c.price?"GARAJ":"BARU"}</span>`:null}
+                ${c.img?html`<img src=${c.img} alt=${"Foto "+c.name} loading="lazy" decoding="async" />`
+                       :html`<span className="carart" aria-hidden="true">${c.art||"🚗"}</span>`}
+                <b>${c.name}</b><small>${c.desc}</small><small>${c.year} · ${c.top} km/j${c.price?" · milik anda ✔":""}</small>
+              </button>`
+              :html`<div key=${c.id} className="carbtn locked">
+                <span className="newtag">GARAJ</span>
+                <span className="carart" aria-hidden="true">${c.art||"🚗"}</span>
+                <b>${c.name}</b><small>${c.desc}</small><small>${c.year} · ${c.top} km/j</small>
+                <small className="pricetag">💵 ${fmtRM(c.price)}</small>
+                <button className="buybtn" disabled=${duit<c.price} onClick=${()=>buyCar(i)}>${duit<c.price?"DUIT TAK CUKUP":"BELI "+fmtRM(c.price)}</button>
+              </div>`)}
           </div>
           <p className="sub" style=${{marginTop:"14px"}}>Warna: <strong>${COLORS[sel.color][0]}</strong></p>
           <div className="swatches">${COLORS.map((c,i)=>html`<button key=${c[0]} className=${"sw"+(sel.color===i?" sel":"")}
@@ -3551,7 +3802,10 @@ function App(){
             </button>`)}
           </div>
           <div className="gps" style=${{marginTop:"12px"}}>
-            ${route.ghost?html`<span><strong>📡 GPS</strong> · 👻 Laluan Ghost<br />
+            ${!route.ghost&&!gps?html`<span><strong>📡 GPS</strong> · ${route.name}<br />
+              <strong style=${{fontSize:"20px"}}>Laluan baharu v8.0</strong><br />
+              🚦 Tiada snapshot trafik untuk laluan ini — pandu ikut papan tanda. ${route.id==="genting"?"Selekoh naik Genting tajam, kabus di puncak — perlahan di selekoh.":"Jalan pekan Ipoh — banyak perhentian, pandu santai."}</span>`
+            :route.ghost?html`<span><strong>📡 GPS</strong> · 👻 Laluan Ghost<br />
               <strong style=${{fontSize:"20px"}}>Signal hilang…</strong><br />
               🚦 Selepas Tol Gombak, GPS tak dapat kesan laluan ini. Tiada ETA, tiada trafik sebenar — jalan lama Karak tengah malam memang sunyi. Pandu ikut papan tanda… dan jangan ikut figura berbaju putih tu.</span>`
             :html`<span><strong>📡 GPS TRAFIK SEBENAR</strong> · snapshot ${GPS_AS_OF}<br />
@@ -3577,6 +3831,26 @@ function App(){
               <b>${m.icon} ${m.name}</b><small>${m.desc}</small><small style=${{color:"var(--gold)",fontWeight:800}}>Ganjaran ${m.reward} syiling</small>
             </button>`)}
           </div>
+        </div>
+
+        <div className="sec"><h2>5 · Mod & <span>Kerja</span> 💼</h2>
+          <p className="sub">Duit game sekarang <strong>${fmtRM(duit)}</strong> (mula RM30,000, sesi ini sahaja — tiada akaun, tiada duit sebenar). Buat kerja dan menang lumba untuk beli kereta garaj & plat istimewa. Semak bank di <button className="opt" style=${{padding:"4px 10px"}} onClick=${()=>setShowPhone(true)}>📱 Telefon</button></p>
+          <div className="opts" role="group" aria-label="Mod pemanduan">
+            <button className=${"opt"+(sel.mode==="santai"?" sel":"")} aria-pressed=${sel.mode==="santai"} onClick=${()=>setSel(s=>({...s,mode:"santai"}))}>🌴 Santai</button>
+            <button className=${"opt"+(sel.mode==="lumba"?" sel":"")} aria-pressed=${sel.mode==="lumba"} disabled=${route.ghost} onClick=${()=>setSel(s=>({...s,mode:"lumba"}))}>🏁 Lumba 5 Bot · hadiah sampai RM8,000</button>
+          </div>
+          ${route.ghost?html`<p className="sub" style=${{marginTop:"8px"}}>👻 Laluan Ghost tiada lumba dan tiada kerja — yang ada cuma kabus.</p>`:null}
+          <div className="routes" style=${{marginTop:"12px"}}>
+            <button className=${"routebtn"+(sel.job<0?" sel":"")} onClick=${()=>setSel(s=>({...s,job:-1}))}>
+              <b>🌴 Tiada Kerja</b><small>Pandu santai tanpa checkpoint.</small><small>—</small>
+            </button>
+            ${JOBS.map((j,i)=>html`<button key=${j.id} className=${"routebtn"+(sel.job===i?" sel":"")} disabled=${route.ghost}
+                onClick=${()=>setSel(s=>({...s,job:i}))}>
+              <b>${j.icon} ${j.name}</b><small>${j.desc}</small>
+              <small style=${{color:"var(--gold)",fontWeight:800}}>Ganjaran ${fmtRM(jobReward(j,route))} di ${route.name}</small>
+            </button>`)}
+          </div>
+          <p className="sub" style=${{marginTop:"10px"}}>🚔 Awas polis: lebih 145 km/j lama-lama atau kena AES dua kali, polis mengejar — perlahan bawah 110 km/j selama 3 saat untuk lepas, kalau tidak saman RM300.</p>
         </div>
 
         <div className="sec"><h2>🔧 Bengkel <span>Naik Taraf</span></h2>
@@ -3612,7 +3886,7 @@ function App(){
       <div className=${"hudtop"+(hudHidden?" hudhidden":"")}>
         <div className="hudleftbtns">
           <button className="roundbtn" aria-label="Jeda" onClick=${()=>setPaused(true)}>⏸</button>
-          <button className="roundbtn" aria-label=${"Tukar kamera — sekarang "+["Kejar","Orbit","Bonet"][camMode]} title="Kamera (C)" onClick=${toggleCam}>${["🎥","🔄","🪟"][camMode]}</button>
+          <button className="roundbtn" aria-label=${"Tukar kamera — sekarang "+["Kejar","Orbit","Bonet","Sisi","Drone","Depan"][camMode]+" ("+(camMode+1)+"/6)"} title="Kamera (C) — 6 mod" onClick=${toggleCam}>${["🎥","🔄","🪟","↔️","🛸","🔙"][camMode]}</button>
         </div>
         <div className="hudcenter">
           <button className="roundbtn" aria-label="Tetapan dan jeda" title="Tetapan" onClick=${()=>setPaused(true)}>
@@ -3636,13 +3910,21 @@ function App(){
                   if(G.current)G.current.cruiseSpeed=v;}} />
               <span style=${{fontWeight:800,fontSize:"13px"}}>Cruise</span>
             </div>
-            <button onClick=${toggleCam}>${camMode===1?"Orbit auto-return · On":camMode===2?"Kamera Bonet · C":"C · Orbit"}</button>
+            <button onClick=${toggleCam}>Kamera ${["Kejar","Orbit","Bonet","Sisi","Drone","Depan"][camMode]} (${camMode+1}/6) · C</button>
           </div>
           ${hud.flyMode!=="ground"?html`<div className="pill altpill" role="status"><small>🛩️ Altitud · ${hud.flyMode==="takeoff"?"berlepas":hud.flyMode==="landing"?"mendarat":"terbang"}</small>
             <b>${hud.alt} m</b> ${hud.vy>0.4?"▲":hud.vy<-0.4?"▼":"—"} ${Math.abs(hud.vy).toFixed(1)} m/s</div>`:null}
           ${hud.tolNext?html`<div className="pill tolpill" role="status"><small>🛂 Plaza tol di depan</small>
             <b>${hud.tolNext.name} · ${hud.tolNext.distM} m</b>
             <span>Lorong ${hud.tolNext.lane} — perlahan ke ${hud.tolNext.maxSpeed} km/j · Tol RM${hud.tolNext.fare.toFixed(2)} · Baki RM${(hud.tng||0).toFixed(2)}</span></div>`:null}
+          ${hud.policeInfo?html`<div className="pill policepill" role="alert"><small>🚔 Polis mengejar!</small>
+            <b>Perlahan bawah 110 km/j</b>
+            <span>Pegang ${hud.policeInfo.slow}/3 saat untuk lepas · saman RM300 dalam ${hud.policeInfo.timer} saat</span></div>`:null}
+          ${hud.racePos?html`<div className="pill racepill" role="status"><small>🏁 Lumba bot</small>
+            <b>P${hud.racePos}</b> <span>/ 6</span></div>`:null}
+          ${hud.jobInfo?html`<div className="pill jobpill" role="status"><small>${hud.jobInfo.icon} Kerja ${hud.jobInfo.name} · ${fmtRM(hud.jobInfo.reward)}</small>
+            <b>${hud.jobInfo.stage==="pickup"?"Ambil di ":"Hantar ke "}${hud.jobInfo.place} · ${hud.jobInfo.kmLeft} km</b>
+            <span>${hud.jobInfo.tLeft!=null?"⏰ Masa berbaki "+fmtTime(hud.jobInfo.tLeft):""} · 💵 ${fmtRM(duit)}</span></div>`:null}
         </div>
       </div>
       <div className=${"routepanel"+(hudHidden?" hudhidden":"")}>
@@ -3697,6 +3979,9 @@ function App(){
           <button className="roundbtn eyebtn" aria-label=${hudHidden?"Tunjuk HUD":"Sembunyi HUD"} aria-pressed=${hudHidden} title="Sembunyi/tunjuk HUD (V)" onClick=${()=>setHudHidden(v=>!v)}><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>${hudHidden?null:html`<path d="M4 4l16 16"/>`}</svg></button>
           <button className=${"dashbtn"+(hud.damage>0&&hud.hesCd<=0?" alert":"")} onClick=${hesoyam}>⚙️ ${hud.hesCd>0?hud.hesCd+"s":"HESOYAM"}</button>
           <button className="dashbtn" onClick=${openRnR}>🛑 R&R / ⛽</button>
+          <button className="dashbtn" aria-label="Telefon dalam game — bank, garaj, plat" title="Telefon (M)" onClick=${()=>setShowPhone(true)}>📱 ${fmtRM(duit)}</button>
+          <button className="dashbtn" aria-label="Undur masa 5 saat" title="Undur masa (B)" onClick=${rewind}>⏪ UNDUR ${hud.rewinds}</button>
+          <button className="dashbtn" aria-label="Ambil gambar dashcam" title="Gambar dashcam (N)" onClick=${takePhoto}>📸</button>
           <button className=${"dashbtn flybtn"+(hud.flyMode!=="ground"?" on":"")} aria-pressed=${hud.flyMode!=="ground"}
             aria-label="Mod kereta terbang — tekan untuk terbang atau mendarat" onClick=${toggleFly}>
             ${hud.flyMode==="ground"?"🛩️ TERBANG":hud.flyMode==="takeoff"?"🛩️ BERLEPAS…":hud.flyMode==="landing"?"🛬 MENDARAT…":"🛬 MENDARAT"}</button>
@@ -3747,6 +4032,9 @@ function App(){
       <div className="row" style=${{marginTop:"14px"}}>
         <button className="btn" onClick=${()=>setPaused(false)}>▶ SAMBUNG PANDU</button>
         <button className="btn ghostb" onClick=${()=>setShowRadio(true)}>📻 RADIO</button>
+        <button className="btn ghostb" onClick=${()=>setShowPhone(true)}>📱 TELEFON · ${fmtRM(duit)}</button>
+        <button className="btn ghostb" onClick=${()=>{setPaused(false);rewind();}}>⏪ UNDUR MASA (${hud.rewinds})</button>
+        <button className="btn ghostb" onClick=${()=>{setPaused(false);takePhoto();}}>📸 GAMBAR DASHCAM</button>
         <span className="qseg" role="group" aria-label="Kualiti grafik">
           <span className="qlab">🎨 KUALITI</span>
           <button className=${quality==="lite"?"sel":""} aria-pressed=${quality==="lite"} onClick=${()=>pickQuality("lite")}>💻 PC LAMA</button>
@@ -3793,7 +4081,10 @@ function App(){
       <h2>🏁 Sampai <span>${route.to}!</span></h2>
       <p className="sub" style=${{fontSize:"30px",color:"var(--gold)",letterSpacing:"4px"}}>${"★".repeat(finish.stars)}${"☆".repeat(3-finish.stars)}</p>
       <p className="sub">${finish.ok?"🎯 Misi “"+mission.name+"” BERJAYA! Ganjaran +"+finish.reward+" syiling.":"🎯 Misi “"+mission.name+"” belum tercapai kali ini — cuba lagi."}
-        <br />Jumlah syiling diperoleh: <strong>${finish.earned>=0?"+":""}${finish.earned}</strong> · baki dompet 🪙 ${wallet}</p>
+        <br />Jumlah syiling diperoleh: <strong>${finish.earned>=0?"+":""}${finish.earned}</strong> · baki dompet 🪙 ${wallet}
+        ${finish.racePos?html`<br />🏁 Lumba bot: <strong>tempat ke-${finish.racePos}/6</strong> · hadiah <strong>${fmtRM(finish.racePrize)}</strong> masuk bank telefon`:null}
+        ${finish.jobResult?html`<br />💼 Kerja: <strong>${finish.jobResult}</strong>`:null}
+        <br />💵 Duit game sekarang: <strong>${fmtRM(duit)}</strong></p>
       <div className="stats">
         ${[[fmtTime(finish.time),"Masa"],[finish.score,"Markah santai"],[finish.overtakes,"Potongan bersih"],
            [finish.hits,"Sentuhan"],[finish.coins,"Syiling dikutip"],["×"+finish.bestCombo,"Kombo terbaik"],
@@ -3801,7 +4092,9 @@ function App(){
            [finish.rnrStops,"Singgah R&R"],[finish.fuelPct+"%","Minyak berbaki"],[finish.top+" km/j","Kelajuan maks"],
            [finish.vw?"💛 Jumpa":"—","VW kuning Karak"],[finish.ghost||"—","👻 Ghost dijumpai"],
            [(finish.tolCount||0)+" plaza","🛂 Plaza tol lepas"],["RM"+(finish.tolPaid||0).toFixed(2),"💳 Tol dibayar · baki RM"+(finish.tng!=null?finish.tng:50).toFixed(2)],
-           [(finish.maxAlt||0)+" m","🛩️ Altitud maks · "+(finish.flyTime||0)+"s terbang"],[(finish.tolFlown||0)+" plaza","🛩️ Terbang atas tol"]]
+           [(finish.maxAlt||0)+" m","🛩️ Altitud maks · "+(finish.flyTime||0)+"s terbang"],[(finish.tolFlown||0)+" plaza","🛩️ Terbang atas tol"],
+           [finish.racePos?("P"+finish.racePos+"/6"):"—","🏁 Lumba bot · "+fmtRM(finish.racePrize||0)],
+           [finish.jobResult||"—","💼 Kerja"],[(finish.drift||0)+" m","🌀 Drift"]]
           .map(s=>html`<div key=${s[1]} className="stat"><b>${s[0]}</b><small>${s[1]}</small></div>`)}
       </div>
       <div className="row">
@@ -3828,8 +4121,14 @@ function App(){
         <span><kbd>💥 Langgar</kbd></span><span>Langgar kereta/lori/bas, penghadang besi, pulau & palang tol atau kon — <strong>semua ada akibat</strong>: dentuman & gegaran, kelajuan jatuh mendadak, kerosakan naik (tengok 🔧 % di panel), kereta terpelanting dan stereng menarik sebelah. Kerosakan 85% ke atas, enjin nazak cuma mampu 58 km/j. Baiki dengan ⚙️ HESOYAM atau bengkel R&R</span>
         <span><kbd>🛩️ TERBANG</kbd> / <kbd>F</kbd></span><span>Sayap terkembang — pecut 75 km/j untuk berlepas; tekan lagi untuk <strong>🛬 MENDARAT</strong> (tekan sekali lagi masa mendarat = go-around). Tak boleh berlepas dalam terowong atau masa enjin nazak</span>
         <span><kbd>▲ NAIK</kbd> / <kbd>Shift</kbd> · <kbd>▼ TURUN</kbd> / <kbd>Ctrl</kbd></span><span>Kawal altitud masa terbang (maks 65 m). Stereng membelok & membank, PANDU tujahan, BREK brek udara. Bawah 62 km/j stall dan jatuh; terbang atas plaza tol melepasi 8 m tol tak dibayar, rendah langgar kanopi; mendarat lembut atas lebuh raya bawah 165 km/j</span>
+        <span><kbd>💼 Kerja</kbd></span><span>Pilih kerja di setup bahagian 5 — ambil penumpang/barang di checkpoint perhentian pertama (pill biru di HUD tunjuk jarak & masa), hantar ke checkpoint seterusnya untuk duit game. E-hailing & parcel: jangan langgar selepas ambil. Kargo: bawah 95 km/j. Ambulans: siren on, trafik beri laluan</span>
+        <span><kbd>🏁 Lumba</kbd></span><span>Mod Lumba di setup — 5 lawan bot bermula di depan, kedudukan P1–P6 di HUD, hadiah sampai RM8,000 masuk bank telefon</span>
+        <span><kbd>🚔 Polis</kbd></span><span>Lebih 145 km/j lama-lama atau AES dua kali, polis mengejar — perlahan bawah 110 km/j selama 3 saat untuk lepas, kalau tidak saman RM300</span>
+        <span><kbd>📱</kbd> / <kbd>M</kbd></span><span>Telefon dalam game — bank duit game (mula RM30,000), garaj beli/jual kereta, plat pilihan sendiri, senarai kerja. Semua sesi ini sahaja</span>
+        <span><kbd>⏪</kbd> / <kbd>B</kbd></span><span>Undur masa 5 saat — 3 kali setiap pemanduan, untuk batalkan kemalangan. Trafik tak diundur</span>
+        <span><kbd>📸</kbd> / <kbd>N</kbd></span><span>Gambar dashcam — simpan PNG pemandangan semasa</span>
         <span><kbd>R</kbd> / <kbd>T</kbd></span><span>Radio: stesen seterusnya / buka senarai 51 stesen</span>
-        <span><kbd>C</kbd></span><span>Kamera: Kejar → Orbit (seret skrin untuk pusing keliling kereta, balik sendiri lepas 3 saat) → Bonet</span>
+        <span><kbd>C</kbd></span><span>6 kamera: Kejar → Orbit (seret skrin pusing keliling kereta) → Bonet → Sisi → Drone dari atas → Depan menghadap kereta</span>
         <span><kbd>💡</kbd> / <kbd>L</kbd></span><span>Lampu depan — hidup/matikan alur lampu</span>
         <span><kbd>🙈</kbd> / <kbd>V</kbd></span><span>Sembunyi/tunjuk HUD — minimap, meter & panel hilang, tinggal jalan raya</span>
         <span><kbd>Auto</kbd></span><span>Auto cruise — kekalkan kelajuan cruise (laras di panel atas kanan / jeda)</span>
@@ -3840,8 +4139,53 @@ function App(){
       <p className="sub">🚗🚗 <strong>Simulator Pantai Timur:</strong> set trafik <strong>Dense</strong> atau <strong>Heavy</strong>, pilih LPT Pantai Timur, dan hadap jem slow-slow bermula dari Tol Gombak naik Karak. Kamera AES menyaman melebihi 110 km/j. Kumpul syiling emas untuk bengkel naik taraf.</p>
       <h3 style=${{fontSize:"26px",margin:"16px 0 8px"}}>🏅 Pencapaian sesi</h3>
       <div className="ach">${ACH.map(a=>html`<div key=${a[0]} className=${ach[a[0]]?"got":""}>${ach[a[0]]?a[1]:"🔒 "+a[1]}</div>`)}</div>
-      <p className="sub">Jom Jalan versi React (v7.4 Untuk Semua · Cuaca Senang Jumpa · HUD Malam · Kereta Terbang (sayap lipat rapat masuk badan bila mendarat) · Langgar Ada Akibat · Plaza Tol Sebenar · Dah Boleh Isi Minyak · 3D Sebenar · Pedal Realistik · Kualiti HIGH) — dibina semula dengan komponen & hooks React, enjin 3D sebenar Three.js (kamera kejar/orbit/bonet, cuaca Auto/cerah/mendung/hujan/ribut/kabus, jalan basah & titisan atas lensa masa hujan saja, minimap & meter bulat), foto backdrop & model kereta sebenar, bunyi enjin dijana langsung, dan 51 stesen radio Malaysia strim langsung dari penyiar masing-masing (hak siaran milik stesen; frekuensi Klang Valley/bandar utama). Panel GPS ialah snapshot semakan ${GPS_AS_OF} dengan pautan Google Maps untuk trafik semasa. Tiada akaun — cuma jalan raya, destinasi dan radio sebenar. Syiling & pencapaian sesi ini sahaja. <strong>🔥 Kualiti HIGH</strong> ialah tetapan asal: resolusi penuh, jarak pandangan paling jauh, alur lampu depan, hujan berlapis, kilauan cat kereta dan butiran jalan. Tukar ke <strong>BIASA</strong> atau <strong>💻 PC Lama</strong> di menu / jeda (atau kekunci <strong>G</strong>) jika PC perlahan — kualiti juga diturunkan setahap sendiri bila FPS rendah berterusan.</p>
+      <p className="sub">Jom Jalan versi React (v8.0 Kerja, Garaj & Lumba — duit game RM30,000, 6 kerja, garaj beli/jual 6 kereta baharu, plat pilihan sendiri, lumba 5 bot, polis & saman, laluan Genting & Pekan Ipoh, 6 kamera, undur masa, telefon dalam game · Cuaca Senang Jumpa · HUD Malam · Kereta Terbang · Langgar Ada Akibat · Plaza Tol Sebenar · 3D Sebenar · Kualiti HIGH) — dibina semula dengan komponen & hooks React, enjin 3D sebenar Three.js (kamera kejar/orbit/bonet, cuaca Auto/cerah/mendung/hujan/ribut/kabus, jalan basah & titisan atas lensa masa hujan saja, minimap & meter bulat), foto backdrop & model kereta sebenar, bunyi enjin dijana langsung, dan 51 stesen radio Malaysia strim langsung dari penyiar masing-masing (hak siaran milik stesen; frekuensi Klang Valley/bandar utama). Panel GPS ialah snapshot semakan ${GPS_AS_OF} dengan pautan Google Maps untuk trafik semasa. Tiada akaun dan tiada duit sebenar — duit game, garaj, plat, syiling & pencapaian sesi ini sahaja, hilang bila halaman ditutup. Multiplayer sebenar dan peta open-world satu Malaysia belum ada dalam versi ini. <strong>🔥 Kualiti HIGH</strong> ialah tetapan asal: resolusi penuh, jarak pandangan paling jauh, alur lampu depan, hujan berlapis, kilauan cat kereta dan butiran jalan. Tukar ke <strong>BIASA</strong> atau <strong>💻 PC Lama</strong> di menu / jeda (atau kekunci <strong>G</strong>) jika PC perlahan — kualiti juga diturunkan setahap sendiri bila FPS rendah berterusan.</p>
       <button className="btn" style=${{width:"100%"}} onClick=${()=>setShowHelp(false)}>FAHAM · JOM JALAN ▶</button>
+    </div></div>`:null}
+
+
+    ${showPhone?html`<div className="overlay" role="dialog" aria-modal="true" aria-label="Telefon dalam game"><div className="modal">
+      <h2>📱 Telefon <span>Jom Jalan</span></h2>
+      <p className="sub">Bank, garaj, plat dan kerja — semua duit game sesi ini sahaja, tiada akaun dan tiada duit sebenar.</p>
+      <div className="phoneapps">
+        ${[["bank","🏦","Bank",fmtRM(duit)],["garaj","🚗","Garaj",Object.keys(owned).length+" kereta"],
+           ["plat","🔢","Plat",plate],["kerja","💼","Kerja",sel.job>=0?JOBS[sel.job].name:"tiada"]]
+          .map(t=>html`<button key=${t[0]} className=${"phoneapp"+(phoneTab===t[0]?" sel":"")} aria-pressed=${phoneTab===t[0]}
+            onClick=${()=>setPhoneTab(t[0])}>${t[1]} ${t[2]}<small>${t[3]}</small></button>`)}
+      </div>
+      ${phoneTab==="bank"?html`<div>
+        <p className="sub">Baki duit game</p><div className="bigduit">${fmtRM(duit)}</div>
+        <p className="sub">🪙 Syiling bengkel: ${wallet} · Mula RM30,000 — tambah dengan kerja 💼 dan lumba 🏁, belanja di garaj 🚗 dan plat 🔢. Saman polis RM300 ditolak dari sini.</p>
+        <ul className="txlist">${txns.map((t,i)=>html`<li key=${i}><span>${t.label}</span><span className=${t.amt>=0?"pos":"neg"}>${t.amt>=0?"+":"−"}${fmtRM(Math.abs(t.amt))}</span></li>`)}</ul>
+      </div>`:null}
+      ${phoneTab==="garaj"?html`<div>
+        <p className="sub">Kereta milik anda (${Object.keys(owned).length}/21). Kereta garaj boleh dijual balik 70% harga beli. Beli kereta baharu di skrin setup bahagian Pilih Kereta.</p>
+        ${CARS.filter(c=>owned[c.id]).map(c=>html`<div key=${c.id} className="garajrow">
+          <span><b>${c.art||"🚗"} ${c.name}</b><br /><small style=${{color:"var(--mut)"}}>${c.body} · ${c.top} km/j${car.id===c.id?" · sedang dipilih ✔":""}</small></span>
+          ${c.price?html`<button className="opt" onClick=${()=>sellCar(c.id)}>JUAL ${fmtRM(Math.round(c.price*.7))}</button>`
+                   :html`<span style=${{color:"var(--mut)",fontWeight:700}}>Kereta asal</span>`}
+        </div>`)}
+        ${CARS.filter(c=>c.price&&!owned[c.id]).map(c=>html`<div key=${c.id} className="garajrow">
+          <span><b>${c.art} ${c.name}</b><br /><small style=${{color:"var(--mut)"}}>Belum milik · ${fmtRM(c.price)}</small></span>
+          <button className="opt" disabled=${duit<c.price} onClick=${()=>buyCar(CARS.indexOf(c))}>${duit<c.price?"DUIT TAK CUKUP":"BELI "+fmtRM(c.price)}</button>
+        </div>`)}
+      </div>`:null}
+      ${phoneTab==="plat"?html`<div>
+        <p className="sub">Plat sekarang <strong>${plate}</strong> — tertera di belakang kereta. Tukar plat pilihan sendiri: plat biasa RM200, nombor berulang RM1,500, plat istimewa (888 / tiga digit sama / satu digit) RM5,000.</p>
+        <input className="plateinput" value=${plateDraft} maxLength="9" aria-label="Plat pilihan sendiri"
+          onChange=${e=>setPlateDraft(e.target.value.toUpperCase().replace(/[^A-Z0-9 ]/g,""))} />
+        <p className="sub" style=${{marginTop:"10px"}}>Kos plat <strong>${plateDraft.trim()||"—"}</strong>: <strong>${fmtRM(plateCost(plateDraft))}</strong> · baki ${fmtRM(duit)}</p>
+        <button className="btn" style=${{width:"100%"}} onClick=${savePlate}>🔢 SIMPAN PLAT ${plateDraft.trim()}</button>
+      </div>`:null}
+      ${phoneTab==="kerja"?html`<div>
+        <p className="sub">Pilih kerja di skrin setup bahagian <strong>5 · Mod & Kerja</strong> sebelum mula pandu. Ambil penumpang/barang di satu perhentian, hantar ke perhentian seterusnya sebelum masa tamat.</p>
+        ${JOBS.map(j=>html`<div key=${j.id} className="garajrow">
+          <span><b>${j.icon} ${j.name}</b><br /><small style=${{color:"var(--mut)"}}>${j.desc}</small></span>
+          <span style=${{color:"var(--gold)",fontWeight:800,whiteSpace:"nowrap"}}>${fmtRM(jobReward(j,route))}</span>
+        </div>`)}
+        <p className="sub" style=${{marginTop:"10px"}}>Ganjaran di atas untuk laluan ${route.name} (${route.km} km) — laluan lagi jauh, ganjaran lagi besar. 🏁 Lumba bot pula hadiah RM8,000 / RM5,000 / RM3,000 / RM1,500 / RM800 / RM400 ikut tempat.</p>
+      </div>`:null}
+      <button className="btn" style=${{width:"100%",marginTop:"16px"}} onClick=${()=>setShowPhone(false)}>TUTUP TELEFON</button>
     </div></div>`:null}
 
     ${showRadio?html`<${RadioModal} station=${station} playing=${playing} radioStatus=${radioStatus}
