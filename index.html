@@ -381,6 +381,30 @@ kbd{background:#0d1e31;border-color:rgba(255,255,255,.24)}
 .boot .barload i{background:var(--cyan)}
 .toast{top:192px;max-width:min(88vw,430px);background:rgba(6,16,26,.94);border-color:var(--cyan)}
 .toast b{color:#a5f3fc}
+/* --- v7.3 bar cuaca besar: hero, atas setup, HUD & jeda — senang jumpa --- */
+.wxbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px;background:rgba(6,16,26,.88);border:2px solid var(--cyan);border-radius:16px;padding:10px 12px;box-shadow:0 0 0 3px rgba(53,208,216,.18),0 10px 26px rgba(0,0,0,.45)}
+.wxlab{font-weight:900;color:#a5f3fc;font-size:17px;line-height:1.15;white-space:nowrap}
+.wxlab small{font-weight:700;color:var(--mut);font-size:12px}
+.wxbtn{border:2px solid rgba(255,255,255,.22);background:rgba(16,35,56,.9);color:var(--ink);border-radius:12px;padding:11px 14px;font-weight:800;font-size:16px;min-height:48px}
+.wxbtn:active{transform:translateY(1px)}
+.wxbtn.sel{border-color:var(--cyan);background:linear-gradient(180deg,#6ff0f7,var(--cyan2));color:#03222b;box-shadow:0 4px 14px rgba(53,208,216,.5)}
+.wxnow{color:#d9ecf5;font-size:14px;font-weight:700}
+.wxnow b{color:#a5f3fc}
+.wxpill{display:inline-flex;align-items:center;gap:7px;background:rgba(6,32,44,.88);border:2px solid var(--cyan);color:#eafcff;border-radius:999px;padding:11px 16px;font-size:16px;font-weight:800;backdrop-filter:blur(6px);box-shadow:0 8px 22px rgba(0,0,0,.45),0 0 14px rgba(53,208,216,.35);white-space:nowrap}
+.wxpill small{font-size:11px;color:#a5f3fc;font-weight:800}
+.stickybar .wxsticky{flex:0 0 auto;font-size:15px;padding:14px 12px}
+@media(max-width:760px){
+ .wxbar{gap:6px;padding:9px}
+ .wxlab{font-size:15px;width:100%}
+ .wxlab small{display:inline}
+ .wxbtn{flex:1 1 30%;padding:10px 6px;font-size:14.5px}
+ .wxnow{width:100%}
+ .wxpill{padding:8px 12px;font-size:13.5px;position:absolute;top:50px;left:50%;transform:translateX(-50%)}
+ .wxpill small{display:none}
+ .stickybar .wxsticky{font-size:13px;padding:12px 8px;white-space:nowrap}
+ .stickybar .in{gap:6px}
+ .stickybar .btn{font-size:16px;padding:14px 8px;white-space:nowrap}
+}
 /* --- HUD atas: minimap kiri, pill radio tengah, meter kanan --- */
 .hudhidden{display:none!important}
 .drive canvas.minimap{left:12px;top:12px;bottom:auto;width:148px;height:148px;border:2px solid rgba(255,255,255,.4);background:#0a1622;z-index:6}
@@ -466,7 +490,7 @@ body.lite .roundbtn,body.lite .radiopill,body.lite .routepanel,body.lite .sigbtn
 </style>
 </head>
 <body>
-<div id="root"><div class="boot" role="status"><h1>Jom <span>Jalan</span></h1><div class="barload"><i></i></div><p>Memuatkan… sekejap ya, Dr 🚗</p></div></div>
+<div id="root"><div class="boot" role="status"><h1>Jom <span>Jalan</span></h1><div class="barload"><i></i></div><p>Memuatkan… sekejap ya 🚗</p></div></div>
 <script>
 "use strict";
 /* library React dimuat defer — mula app selepas DOM siap supaya skrin loading sempat terpapar di PC lama */
@@ -1848,7 +1872,7 @@ function createWorld3D(g,sel,quality){
     opposite.push({mesh,off:i*95+30,lane:i%2?-17.2:-23.8,speed:21+(i%3)*3.5});}
   /* kereta pemain */
   const player=makeVehicle3D(g.car.shape,COLORS[sel.color][1],
-    {size:g.car.size,plate:"DRFENDI",badge:g.car.name.replace("Perodua ","").replace("Proton ","").toUpperCase()});
+    {size:g.car.size,plate:"VKL 2026",badge:g.car.name.replace("Perodua ","").replace("Proton ","").toUpperCase()});
   scene.add(player);
   /* lampu depan pemain */
   const headSpots=[],headCones=[];
@@ -2164,7 +2188,7 @@ function RadioModal(props){
   return html`<div className="overlay" role="dialog" aria-modal="true" aria-label="Radio Malaysia sebenar">
    <div className="modal">
     <h2>📻 Radio <span>Malaysia Sebenar</span></h2>
-    <p className="sub">51 stesen disiarkan <strong>langsung</strong> — sama macam radio dalam kereta Dr. Pilih stesen, terus dengar sambil memandu. Strim memerlukan internet.</p>
+    <p className="sub">51 stesen disiarkan <strong>langsung</strong> — sama macam radio dalam kereta sebenar. Pilih stesen, terus dengar sambil memandu. Strim memerlukan internet.</p>
     <div className="headunit">
       <div className="lcd">
         <span className="freq">${cur?cur.freq:"FM"}</span>
@@ -2363,7 +2387,7 @@ function App(){
   const QUALITY={lite:{lite:true,dpr:1,draw:72,rain:35,stars:25,detail:0,label:"PC LAMA"},
     biasa:{lite:false,dpr:1.5,draw:110,rain:90,stars:70,detail:1,label:"BIASA"},
     high:{lite:false,dpr:2,draw:150,rain:170,stars:150,detail:2,label:"HIGH"}};
-  const [quality,setQuality]=useState("high"); /* Dr pilih HIGH — visual penuh sebagai asal */
+  const [quality,setQuality]=useState("high"); /* asal HIGH — visual penuh */
   const lite=quality==="lite";
   const qualityRef=useRef(null);
   qualityRef.current=QUALITY[quality];
@@ -2388,7 +2412,7 @@ function App(){
       q==="biasa"?"Seimbang — cantik dan lancar di kebanyakan PC.":
       "Resolusi & kesan diringankan — loading dan pemanduan lebih lancar di PC lama.",3200);},[showToast]);
   const unlock=useCallback(id=>{setAch(prev=>{if(prev[id])return prev;const a=ACH.find(x=>x[0]===id);
-    if(a)setTimeout(()=>showToast("🏅 Pencapaian: "+a[1],"Teruskan memandu, Dr!",2400),50);return {...prev,[id]:true};});},[showToast]);
+    if(a)setTimeout(()=>showToast("🏅 Pencapaian: "+a[1],"Teruskan memandu!",2400),50);return {...prev,[id]:true};});},[showToast]);
 
   /* ---------- radio ---------- */
   const playStation=useCallback(i=>{
@@ -2441,7 +2465,7 @@ function App(){
     let acted=false;
     g.track.traffic.forEach(t=>{const dz=t.z-g.position;
       if(t.hogger&&dz>600&&dz<6500){t.x=lerp(t.x,-.55,.85);t.hogger=false;acted=true;
-        showToast("📯 Hon! Lane hogger beri laluan","Dia masuk lorong kiri — potong kanan, Dr.",2200);}});
+        showToast("📯 Hon! Lane hogger beri laluan","Dia masuk lorong kiri — potong kanan.",2200);}});
     g.track.ghosts.forEach(gh=>{const dz=gh.z-g.position;
       if(!gh.gone&&dz>-500&&dz<8000){gh.gone=true;gh.seen=true;g.ghostSeen++;g.score+=100;acted=true;unlock("ghost");
         showToast("👻 Ghost dihalau dengan hon!","Figura tu hilang dalam kabus. +100 markah.",2600);}});
@@ -2480,7 +2504,7 @@ function App(){
   const hesoyam=useCallback(()=>{
     const g=G.current;if(!g)return;
     if(g.hesCd>0){showToast("⚙️ HESOYAM cooldown","Tunggu "+Math.ceil(g.hesCd)+" saat lagi.",1400);return;}
-    if(g.damage<=0){showToast("⚙️ HESOYAM","Kereta masih elok, Dr — tak perlu repair.",1600);return;}
+    if(g.damage<=0){showToast("⚙️ HESOYAM","Kereta masih elok — tak perlu repair.",1600);return;}
     g.damage=0;g.repairs++;g.hesCd=15;unlock("hesoyam");
     showToast("⚙️ HESOYAM!","Auto repair siap — kereta macam baru keluar showroom ✨",2800);
   },[showToast,unlock]);
@@ -2502,25 +2526,25 @@ function App(){
     const seg=g.track.segs[Math.floor(g.position/SEG)%g.track.segs.length];
     if(g.flyMode==="ground"){
       if(seg.zone==="tunnel"){showToast("🛩️ Tak boleh berlepas dalam terowong",
-        "Sayap tak muat, Dr — keluar terowong dulu baru terbang.",2600);return;}
+        "Sayap tak muat — keluar terowong dulu baru terbang.",2600);return;}
       if(g.damage>=85){showToast("🔥 Enjin nazak — tak larat terbang",
         "Kerosakan "+Math.round(g.damage)+"%. Baiki dengan ⚙️ HESOYAM atau bengkel R&R dulu.",3000);return;}
       if(g.fuel<=0){showToast("⛽ Minyak habis — tak boleh terbang",
-        "Isi minyak di R&R dulu, Dr.",2600);return;}
+        "Isi minyak di R&R dulu.",2600);return;}
       g.flyMode="takeoff";g.landWarned=false;flySound(true);
       showToast("🛩️ Sayap terkembang!",
         g.speed>=72?"Berlepas sekarang — tahan ▲ NAIK untuk naik lagi tinggi, ▼ TURUN untuk turun.":
         "Pecut sampai 75 km/j, kereta akan berlepas sendiri. ▲ NAIK / ▼ TURUN kawal altitud.",3600);
     }else if(g.flyMode==="takeoff"&&(g.flyAlt||0)<.5){
       g.flyMode="ground";flySound(false);
-      showToast("🛩️ Sayap dilipat semula","Kembali jadi kereta biasa, Dr.",2000);
+      showToast("🛩️ Sayap dilipat semula","Kembali jadi kereta biasa.",2000);
     }else if(g.flyMode==="flying"||g.flyMode==="takeoff"){
       g.flyMode="landing";g.landWarned=false;
       showToast("🛬 Mod mendarat",
         "Kereta turun beransur — kekalkan atas lebuh raya, perlahan bawah 165 km/j untuk mendarat lembut. Tekan TERBANG lagi untuk batal (go-around).",3800);
     }else if(g.flyMode==="landing"){
       g.flyMode="flying";flySound(true);
-      showToast("🛩️ Go-around!","Pendaratan dibatalkan — naik semula, Dr.",2400);
+      showToast("🛩️ Go-around!","Pendaratan dibatalkan — naik semula.",2400);
     }
     pushHud(g);
   },[showToast,flySound]);
@@ -2540,9 +2564,32 @@ function App(){
       if(g&&g._world){(g._world.headSpots||[]).forEach(o=>o.visible=nv);
         (g._world.headCones||[]).forEach(o=>o.visible=nv);}
       showToast(nv?"💡 Lampu depan ON":"🌑 Lampu depan OFF",
-        nv?"Alur lampu depan menyala semula.":"Gelap, Dr — hati-hati selekoh Karak.",1600);
+        nv?"Alur lampu depan menyala semula.":"Gelap — hati-hati selekoh Karak.",1600);
       return nv;});
   },[showToast]);
+
+  /* ---------- cuaca senang jumpa (v7.3): hero, atas setup, HUD, jeda, kekunci U ---------- */
+  function pickWeatherUI(w){
+    setSel(s=>({...s,weather:w}));
+    const g=G.current;
+    if(screen==="drive"&&g&&!g.route.ghost){
+      const live=w==="auto"?pickWeather("auto",false):w;
+      g.weather=live;setRunWeather(live);
+      showToast("🌦️ Cuaca sekarang: "+WEATHER_LABEL[live],
+        w==="auto"?"🎲 Auto undi semula cuaca untuk pemanduan ini.":"Cuaca ditukar terus masa memandu — tekan butang cuaca atas HUD atau kekunci U untuk tukar lagi.",2600);
+    }else{
+      const lab=w==="auto"?"🎲 Auto":WEATHER_LABEL[w];
+      showToast("🌦️ Cuaca dipilih: "+lab,
+        route.ghost?"👻 Laluan Ghost sentiasa kabus tebal — cuaca ini untuk laluan lain.":(w==="auto"?"Setiap pemanduan cuaca diundi — kebanyakan cerah/mendung.":"Cuaca ini akan guna masa tekan MULA PANDU."),2400);
+    }
+  }
+  function cycleWeather(){
+    const order=["cerah","mendung","hujan","ribut","kabus"];
+    if(screen==="drive"&&route.ghost){showToast("🌫️ Laluan Ghost","Sentiasa kabus tebal tengah malam — cuaca tak boleh tukar di laluan ini.",2200);return;}
+    const cur=screen==="drive"?runWeather:sel.weather;
+    const nxt=order[(order.indexOf(cur)+1)%order.length];
+    pickWeatherUI(nxt);
+  }
 
   /* ---------- mula / tamat ---------- */
   function startRun(routeIdx){
@@ -2712,7 +2759,7 @@ function App(){
     if(g.damage>=85){top=Math.min(top,58); /* enjin nazak: limp mode */
       if(!g.limpWarned){g.limpWarned=true;
         showToast("🔥 Enjin nazak — kerosakan "+Math.round(g.damage)+"%",
-          "Kereta cuma mampu 58 km/j dan stereng menarik sebelah. Baiki di R&R atau ⚙️ HESOYAM, Dr!",4200);}}
+          "Kereta cuma mampu 58 km/j dan stereng menarik sebelah. Baiki di R&R atau ⚙️ HESOYAM!",4200);}}
     else if(g.damage<60)g.limpWarned=false;
     const gas=k.gas||(g.cruise&&g.speed<(g.cruiseSpeed||105));
     const gasAmt=k.gas?(k.gasAmt||1):(gas?.65:0); /* pedal analog: tekan lagi dalam, lagi kuat */
@@ -2762,7 +2809,7 @@ function App(){
           if(navigator.vibrate)navigator.vibrate(35);}
         if(g.scrapeCd<=0){g.scrapeCd=4.5;
           showToast("⚠️ Bergesel penghadang besi!",
-            "Percikan api, kelajuan diseret dan kerosakan naik ("+Math.round(g.damage)+"%). Stereng balik ke tengah, Dr.",2600);}
+            "Percikan api, kelajuan diseret dan kerosakan naik ("+Math.round(g.damage)+"%). Stereng balik ke tengah.",2600);}
       }}
     g.skyOff+=seg.curve*speedPct*dt*14;
     const prevPlayerZ=g.position+PLAYERZ*.55;
@@ -2784,12 +2831,12 @@ function App(){
           g.shake=Math.max(g.shake,.4);g.score+=50;crashSound(.16);
           if(navigator.vibrate)navigator.vibrate(40);
           showToast("🛬 Mendarat selamat! +50 markah",
-            "Sentuh jalan lembut pada "+Math.round(g.speed)+" km/j. Sayap dilipat semula — sambung pandu, Dr.",3000);
+            "Sentuh jalan lembut pada "+Math.round(g.speed)+" km/j. Sayap dilipat semula — sambung pandu.",3000);
         }
         pushHud(g);};
       if(g.flyMode==="takeoff"){
         if(g.fuel<=0){g.flyMode="ground";
-          showToast("⛽ Minyak habis","Sayap dilipat — tak boleh berlepas, Dr.",2600);}
+          showToast("⛽ Minyak habis","Sayap dilipat — tak boleh berlepas.",2600);}
         else if(seg.zone==="tunnel"){g.flyAlt=0;g.flyVy=0;}
         else if(g.speed>=72&&g.wingT>.72){
           const targetVy=k.climb?9.5:k.descend?1.5:5.6;
@@ -2805,7 +2852,7 @@ function App(){
           targetVy=g.flyAlt>18?-7.5:g.flyAlt>6?-3.4:-1.5;
           if(k.descend)targetVy-=2.5;
           if(g.speed>175&&!g.landWarned){g.landWarned=true;
-            showToast("🛬 Terlalu laju untuk mendarat","Brek (brek udara) bawah 165 km/j, Dr — kalau tidak mendarat kasar dan kereta rosak.",3000);}
+            showToast("🛬 Terlalu laju untuk mendarat","Brek (brek udara) bawah 165 km/j — kalau tidak mendarat kasar dan kereta rosak.",3000);}
         }else{
           targetVy=k.climb?9.5:k.descend?-8.5:0;
         }
@@ -2816,7 +2863,7 @@ function App(){
               "Tekan PANDU — bawah 62 km/j kereta hilang daya angkat dan jatuh.",3000);}}
         if(g.fuel<=0){targetVy=Math.min(targetVy,-4.5);
           if(g.stallCd<=0){g.stallCd=6;
-            showToast("⛽ Minyak habis di udara!","Meluncur turun — mendarat atas lebuh raya sekarang, Dr.",3200);}}
+            showToast("⛽ Minyak habis di udara!","Meluncur turun — mendarat atas lebuh raya sekarang.",3200);}}
         if(g.damage>=85)targetVy=Math.min(targetVy,-5);
         g.flyVy=lerp(g.flyVy||0,targetVy,Math.min(1,dt*1.9));
         g.flyAlt=(g.flyAlt||0)+g.flyVy*dt;
@@ -2836,7 +2883,7 @@ function App(){
           g.flyVy=Math.min(g.flyVy||0,-6);g.sparks=.25;g.sparkSide=1;
           g.damage=clamp(g.damage+dt*2.2,0,100);
           if(g.tunnelCd<=0){g.tunnelCd=5;
-            showToast("⚠️ Siling terowong!","Sayap bergesel siling — turun dan mendarat sekarang, Dr.",2800);}}}
+            showToast("⚠️ Siling terowong!","Sayap bergesel siling — turun dan mendarat sekarang.",2800);}}}
       g.prevZone=seg.zone;
     }
     /* minyak — terbang guna minyak lagi banyak */
@@ -2909,7 +2956,7 @@ function App(){
       if((g.flyAlt||0)>6){g.score+=30;
         showToast("📸 AES di bawah sana","Terbang atas kamera AES pada "+Math.round(g.flyAlt)+" m — tiada saman. +30 markah.",2600);}
       else if(g.speed>112){g.aes++;g.flash=1;g.score=Math.max(0,g.score-60);
-        showToast("📸 Kena AES! "+Math.round(g.speed)+" km/j","Saman dalam game: −15 syiling. Had laju 110, Dr.",3000);}
+        showToast("📸 Kena AES! "+Math.round(g.speed)+" km/j","Saman dalam game: −15 syiling. Had laju 110.",3000);}
       else showToast("📸 Kamera AES","Lepas — "+Math.round(g.speed)+" km/j, dalam had laju. 👍",1800);}});
     /* ===== PLAZA TOL: amaran, kawal kelajuan kawasan plaza, bayar, palang ===== */
     (g.track.tolls||[]).forEach(toll=>{
@@ -2929,7 +2976,7 @@ function App(){
               g.score=Math.max(0,g.score-10);crashSound(.28);
               if(navigator.vibrate)navigator.vibrate(45);
               showToast("🚧 Kon tol terlanggar! Kerosakan "+Math.round(g.damage)+"%",
-                "Kon terpelanting, bumper calar sikit. Masuk lorong awal-awal, Dr.",2200);
+                "Kon terpelanting, bumper calar sikit. Masuk lorong awal-awal.",2200);
               pushHud(g);}});});}
       /* ===== LANGGAR PULAU / PONDOK TOL ===== */
       if((g.flyAlt||0)<3.2&&Math.abs(rel)<720&&g.speed>6){
@@ -2940,7 +2987,7 @@ function App(){
             if(g.speed>16&&g.crashCd<=0){
               g.speed*=.42;g.playerX=ix+dir*.3;g.steer=dir*.8;
               registerCrash("💥 LANGGAR PULAU TOL!",8+g.speed/5,dir,
-                "Hidung pulau tol chevron tu keras, Dr — kereta terpusing sikit.");
+                "Hidung pulau tol chevron tu keras — kereta terpusing sikit.");
             }else{ /* terseret tepi pulau masa perlahan */
               g.playerX=ix+dir*.24;g.speed=Math.max(0,g.speed-30*dt);
               g.shake=Math.max(g.shake,.45);g.sparks=.25;g.sparkSide=-dir;
@@ -2962,10 +3009,10 @@ function App(){
           showToast("🛩️ Terbang atas Plaza Tol Gombak Lama","Di bawah sana palang lama terbuka… tiada siapa yang jaga.",3200);}}
       if(!toll.paid&&!toll.lama&&(g.flyAlt||0)>3.2&&(g.flyAlt||0)<9&&rel>0&&rel<9000&&!toll.flyWarned){
         toll.flyWarned=true;
-        showToast("🛂 Kanopi "+toll.name+" di depan","Naik melepasi 8 m untuk terbang atas plaza tol, Dr — kalau rendah sangat, langgar kanopi.",3400);}
+        showToast("🛂 Kanopi "+toll.name+" di depan","Naik melepasi 8 m untuk terbang atas plaza tol — kalau rendah sangat, langgar kanopi.",3400);}
       if(toll.lama){
         if(!toll.warned&&rel<7000&&rel>0){toll.warned=true;
-          showToast("🛂 Plaza Tol Gombak Lama","Palang dah lama terbuka… tiada siapa yang jaga. Pandu terus, jangan berhenti, Dr.",3800);}
+          showToast("🛂 Plaza Tol Gombak Lama","Palang dah lama terbuka… tiada siapa yang jaga. Pandu terus, jangan berhenti.",3800);}
         return;}
       if(toll.paid){toll.open=Math.min(1,toll.open+dt*1.7);
         if((g.flyAlt||0)<3.2&&rel>-900&&rel<4200&&toll.lane!=null)
@@ -2984,7 +3031,7 @@ function App(){
         if(rel<lane.detect&&g.speed>lane.maxSpeed+6&&!toll.fastWarned){
           toll.fastWarned=true;toll.signalRed=true;
           showToast("⚠️ Terlalu laju untuk lorong "+lane.name,
-            "Brek ke bawah "+(lane.maxSpeed+6)+" km/j supaya pembaca kesan dan palang terbuka, Dr.",2600);}
+            "Brek ke bawah "+(lane.maxSpeed+6)+" km/j supaya pembaca kesan dan palang terbuka.",2600);}
       }
       if(rel<lane.detect&&rel>-500&&g.speed<=lane.maxSpeed+6){
         toll.paid=true;toll.signalRed=false;
@@ -3006,7 +3053,7 @@ function App(){
         if(!toll.blockedWarned){toll.blockedWarned=true;g.shake=Math.max(g.shake,.5);
           if(navigator.vibrate)navigator.vibrate(70);
           showToast("🛑 Palang tol belum terbuka",
-            "Perlahan sampai bawah "+(lane.maxSpeed+6)+" km/j di lorong "+lane.name+" — pembaca akan kesan kad/tag Dr.",3200);}}
+            "Perlahan sampai bawah "+(lane.maxSpeed+6)+" km/j di lorong "+lane.name+" — pembaca akan kesan kad/tag anda.",3200);}}
     });
     /* R&R terlepas */
     g.track.stops.forEach((s,i)=>{if(i>0&&i<g.track.stops.length-1&&!s.visited&&g.position>s.z+3400)s.visited=true;});
@@ -3172,7 +3219,7 @@ function App(){
       ctx.fillStyle="rgba(223,233,242,.35)";
       ctx.beginPath();ctx.ellipse(0,-pw*.34,pw*.28*pr,pw*.32*pr,0,0,7);ctx.fill();}
     drawVehicle(ctx,0,0,pw,g.car.shape,COLORS[sel.color][1],
-      {brake:keys.current.brake,signal:g.signal,plate:"DRFENDI",badge:g.car.name.replace("Perodua ","").replace("Proton ","").toUpperCase(),
+      {brake:keys.current.brake,signal:g.signal,plate:"VKL 2026",badge:g.car.name.replace("Perodua ","").replace("Proton ","").toUpperCase(),
        smoke:g.damage>45,passenger:g.passenger,detail:q.detail,night:time!=="pagi",
        shadow:1});
     ctx.restore();
@@ -3279,6 +3326,7 @@ function App(){
       if(k==="c"&&!e.repeat&&screen==="drive")toggleCam();
       if(k==="l"&&!e.repeat&&screen==="drive")toggleHeadlight();
       if(k==="v"&&!e.repeat&&screen==="drive")setHudHidden(v=>!v);
+      if(k==="u"&&!e.repeat&&screen==="drive")cycleWeather();
       if(k==="r")stepRadio(e.shiftKey?-1:1);
       if(k==="t")setShowRadio(v=>!v);
       if(k==="p"||k==="escape"){if(screen==="drive")setPaused(v=>!v);}
@@ -3301,7 +3349,7 @@ function App(){
 };
     addEventListener("keydown",down);addEventListener("keyup",up);
     return()=>{removeEventListener("keydown",down);removeEventListener("keyup",up);};
-  },[honk,hesoyam,stepRadio,screen,toggleCam,toggleFly,toggleHeadlight]);
+  },[honk,hesoyam,stepRadio,screen,toggleCam,toggleFly,toggleHeadlight,runWeather,sel.weather,route.ghost]);
 
   const hold=(name)=>({
     onPointerDown:e=>{e.preventDefault();e.currentTarget.setPointerCapture&&e.currentTarget.setPointerCapture(e.pointerId);keys.current[name]=true;},
@@ -3333,13 +3381,13 @@ function App(){
   }
   function openRnR(){
     const g=G.current;if(!g)return;
-    if((g.flyAlt||0)>.5){showToast("🛬 Mendarat dulu, Dr",
+    if((g.flyAlt||0)>.5){showToast("🛬 Mendarat dulu",
       "R&R di tanah — tekan 🛬 MENDARAT, sentuh jalan, baru singgah isi minyak.",3000);return;}
     if(g.flyMode==="takeoff")g.flyMode="ground";
     const isRnR=(s,i)=>i>0&&i<g.track.stops.length-1&&!s.visited&&!s.name.startsWith("Plaza Tol");
     const stop=g.track.stops.find((s,i)=>isRnR(s,i)&&Math.abs(s.z-g.position)<3400)
       ||g.track.stops.find(isRnR);
-    if(!stop){showToast("🛑 Tiada R&R lagi","Terus ke destinasi, Dr.",2000);return;}
+    if(!stop){showToast("🛑 Tiada R&R lagi","Terus ke destinasi.",2000);return;}
     g.speed=0;
     const idx=g.track.stops.indexOf(stop),nxt=g.track.stops[idx+1],info=STATION_INFO[stop.name]||{};
     setRnr({name:stop.name,stop,pump:pumpNo(stop.name),
@@ -3351,12 +3399,12 @@ function App(){
     const g=G.current;if(!g||fueling)return;
     const room=g.car.tank-g.fuel;
     let target=want==="full"?room:Math.min(room,want),partial=false;
-    if(target<.2){showToast("⛽ Tangki penuh","Dah penuh, Dr — tak perlu isi lagi.",1800);return;}
+    if(target<.2){showToast("⛽ Tangki penuh","Dah penuh — tak perlu isi lagi.",1800);return;}
     if(wallet<Math.ceil(target*FUEL_PRICE)){
       const afford=Math.floor(wallet/FUEL_PRICE*10)/10;
       if(afford<1){showToast("🪙 Syiling tak cukup","Perlu sekurang-kurangnya "+Math.ceil(FUEL_PRICE)+" syiling untuk 1 liter — kumpul syiling emas di jalan.",2600);return;}
       target=Math.min(target,afford);partial=true;
-      showToast("🪙 Syiling terhad","Isi "+target.toFixed(1)+" liter setakat syiling cukup, Dr.",2200);}
+      showToast("🪙 Syiling terhad","Isi "+target.toFixed(1)+" liter setakat syiling cukup.",2200);}
     const startFuel=g.fuel,t0=performance.now();
     setFueling({dispensed:0,target});
     if(fuelTimerRef.current)clearInterval(fuelTimerRef.current);
@@ -3371,7 +3419,7 @@ function App(){
   function finishFueling(dispensed,partial){
     if(fuelTimerRef.current){clearInterval(fuelTimerRef.current);fuelTimerRef.current=null;}
     setFueling(null);
-    if(dispensed<.05){showToast("⛽ Isi dibatalkan","Tiada minyak diisi, tiada caj, Dr.",1800);return;}
+    if(dispensed<.05){showToast("⛽ Isi dibatalkan","Tiada minyak diisi, tiada caj.",1800);return;}
     const g=G.current,cost=Math.ceil(dispensed*FUEL_PRICE);
     setWallet(w=>Math.max(0,w-cost));unlock("rnr");
     const full=g&&g.fuel>=g.car.tank-.05;
@@ -3381,7 +3429,7 @@ function App(){
   }
   function stopFueling(){if(fueling)finishFueling(fueling.dispensed,false);}
   function closeRnR(){
-    if(fueling){showToast("⛽ Pump tengah berjalan","Tekan ■ Berhenti isi dulu, Dr.",1800);return;}
+    if(fueling){showToast("⛽ Pump tengah berjalan","Tekan ■ Berhenti isi dulu.",1800);return;}
     const g=G.current;
     if(g&&rnr&&!rnr.stop.visited){rnr.stop.visited=true;g.rnrStops++;g.score+=50;
       showToast("🛑 "+rnr.name,"Terima kasih singgah — ★ +50 markah. Sambung pandu!",2400);}
@@ -3395,6 +3443,8 @@ function App(){
   }
   const fmtTime=s=>Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");
   const gps=GPS[route.id];
+  useEffect(()=>{if(screen==="setup"){const el=document.getElementById("setupTop");
+    if(el)setTimeout(()=>el.scrollIntoView({behavior:"smooth",block:"start"}),60);}},[screen]);
 
   /* ---------- RENDER ---------- */
   return html`<div>
@@ -3406,9 +3456,9 @@ function App(){
         <img className="bg" src="assets/poster-real.jpg" fetchpriority="high" decoding="async" alt="Lebuh raya Malaysia dengan kereta dan pokok sawit" />
         <div className="shade"></div>
         <div className="in">
-          <span className="badge">⚛️ v7.2 🌦️ Cuaca Pelbagai · 🌙 HUD Malam · 🛩️ Sayap Tutup Rapat · 🛩️ Kereta Terbang · 🛂 Plaza Tol Sebenar · drfendi studio ${quality==="high"?"· 🔥 KUALITI HIGH":""}</span>
+          <span className="badge">⚛️ v7.4 🙌 Untuk Semua · 🌦️ Cuaca Senang Jumpa · 🌙 HUD Malam · 🛩️ Sayap Tutup Rapat · 🛩️ Kereta Terbang · 🛂 Plaza Tol Sebenar · drfendi studio ${quality==="high"?"· 🔥 KUALITI HIGH":""}</span>
           <h1>Jom <span>Jalan</span></h1>
-          <p>Redesign <strong>HUD Malam</strong> ikut gambar tu — minimap bulat atas kiri, pill radio Era FM atas tengah, meter bulat putih atas kanan, panel laluan E1 PLUS Northbound, stereng & pedal cyan. Simulator pemanduan santai Malaysia dalam <strong>3D sebenar</strong> — kereta bergerak dengan kamera kejar macam gambar tu: cuaca tak lagi hujan sepanjang masa — 🎲 Auto undi cerah, mendung, kabus, hujan atau ribut setiap pemanduan (atau kunci sendiri di setup), jalan basah berkilat & titisan atas lensa bila hujan saja, penghadang besi, papan hijau R&R, minimap & meter bulat. 15 model kereta, 5 laluan termasuk 👻 Laluan Ghost, 51 stesen radio sebenar, ⛽ <strong>dah boleh isi minyak, gais!</strong> Singgah R&R Sungai Perak Pump 5, tekan +10 L atau Fill tank — dan sekarang 🛂 <strong>plaza tol sebenar</strong>: perlahan masuk lorong Touch 'n Go, RFID atau SmartTAG, palang naik, baki eWallet ditolak. Dan sekarang 💥 <strong>langgar ada akibat</strong>: sondol kereta, bergesel penghadang besi sampai percikan api, rempuh pulau & palang tol, langgar kon sampai terpelanting — kelajuan jatuh, kereta rosak, enjin nazak kalau teruk sangat. Paling baharu 🛩️ <strong>kereta terbang</strong>: tekan TERBANG, sayap terkembang dari sisi kereta, pecut 75 km/j dan berlepas — terbang atas jem dan plaza tol sampai 65 meter, lepas tu mendarat semula atas lebuh raya.</p>
+          <p>Redesign <strong>HUD Malam</strong> ikut gambar tu — minimap bulat atas kiri, pill radio Era FM atas tengah, meter bulat putih atas kanan, panel laluan E1 PLUS Northbound, stereng & pedal cyan. Simulator pemanduan santai Malaysia dalam <strong>3D sebenar</strong> — kereta bergerak dengan kamera kejar macam gambar tu: cuaca tak lagi hujan sepanjang masa — 🎲 Auto undi cerah, mendung, kabus, hujan atau ribut setiap pemanduan (pilih di bar 🌦️ CUACA besar di bawah ni, atas sekali setup, atau tukar terus masa pandu dengan butang cuaca atas HUD / kekunci U), jalan basah berkilat & titisan atas lensa bila hujan saja, penghadang besi, papan hijau R&R, minimap & meter bulat. 15 model kereta, 5 laluan termasuk 👻 Laluan Ghost, 51 stesen radio sebenar, ⛽ <strong>dah boleh isi minyak, gais!</strong> Singgah R&R Sungai Perak Pump 5, tekan +10 L atau Fill tank — dan sekarang 🛂 <strong>plaza tol sebenar</strong>: perlahan masuk lorong Touch 'n Go, RFID atau SmartTAG, palang naik, baki eWallet ditolak. Dan sekarang 💥 <strong>langgar ada akibat</strong>: sondol kereta, bergesel penghadang besi sampai percikan api, rempuh pulau & palang tol, langgar kon sampai terpelanting — kelajuan jatuh, kereta rosak, enjin nazak kalau teruk sangat. Paling baharu 🛩️ <strong>kereta terbang</strong>: tekan TERBANG, sayap terkembang dari sisi kereta, pecut 75 km/j dan berlepas — terbang atas jem dan plaza tol sampai 65 meter, lepas tu mendarat semula atas lebuh raya.</p>
           <div className="row">
             <button className="btn" onClick=${()=>setScreen("setup")}>🚗 PEMANDUAN BAHARU</button>
             <button className="btn ghostb" onClick=${()=>setShowRadio(true)}>📻 RADIO 51 STESEN</button>
@@ -3420,6 +3470,13 @@ function App(){
               <button className=${quality==="high"?"sel highbtn":""} aria-pressed=${quality==="high"} onClick=${()=>pickQuality("high")}>🔥 HIGH</button>
             </span>
             <span className="wallet">🪙 ${wallet} syiling</span>
+          </div>
+          <div className="wxbar" role="group" aria-label="Pilih cuaca di sini">
+            <span className="wxlab">🌦️ CUACA <small>— pilih di sini 👇</small></span>
+            ${WEATHERS.map(o=>
+              html`<button key=${o[0]} className=${"wxbtn"+(sel.weather===o[0]?" sel":"")} aria-pressed=${sel.weather===o[0]}
+                onClick=${()=>pickWeatherUI(o[0])}>${o[1]}</button>`)}
+            <span className="wxnow">Dipilih: <b>${sel.weather==="auto"?"🎲 Auto (undi setiap pemanduan)":WEATHER_LABEL[sel.weather]}</b>${route.ghost?" · 👻 Ghost sentiasa kabus":""} · masa pandu pun boleh tukar — butang cuaca atas HUD / kekunci <b>U</b></span>
           </div>
         </div>
       </section>
@@ -3453,7 +3510,23 @@ function App(){
         </div>
       </div>`:null}
 
-      ${screen==="setup"?html`<div>
+      ${screen==="setup"?html`<div id="setupTop">
+        <div className="sec"><h2>🌦️ <span>Cuaca</span> & Masa — pilih di sini</h2>
+          <p className="sub">Cuaca duduk atas sekali sekarang. <strong>🎲 Auto</strong> ialah asal: setiap pemanduan cuaca diundi, kebanyakan cerah/mendung, hujan & ribut sekali-sekala saja. Nak kunci satu cuaca, tekan butang besar di bawah. Masa memandu pun boleh tukar terus — butang cuaca atas HUD atau kekunci <strong>U</strong>.</p>
+          <div className="wxbar" role="group" aria-label="Pilih cuaca">
+            <span className="wxlab">🌦️ CUACA</span>
+            ${WEATHERS.map(o=>
+              html`<button key=${o[0]} className=${"wxbtn"+(sel.weather===o[0]?" sel":"")} disabled=${route.ghost} aria-pressed=${sel.weather===o[0]}
+                onClick=${()=>pickWeatherUI(o[0])}>${o[1]}</button>`)}
+            <span className="wxnow">${route.ghost?"👻 Laluan Ghost sentiasa tengah malam & kabus tebal":html`Dipilih: <b>${sel.weather==="auto"?"🎲 Auto":WEATHER_LABEL[sel.weather]}</b>`}</span>
+          </div>
+          <p className="sub" style=${{marginTop:"14px"}}>Masa ${route.ghost?"(Laluan Ghost sentiasa tengah malam)":""}</p>
+          <div className="opts">
+            ${[["pagi","🌤️ Pagi"],["senja","🌇 Senja"],["malam","🌙 Malam"]].map(o=>
+              html`<button key=${o[0]} className=${"opt"+((route.ghost?"malam":sel.time)===o[0]?" sel":"")} disabled=${route.ghost} aria-pressed=${(route.ghost?"malam":sel.time)===o[0]}
+                onClick=${()=>setSel(s=>({...s,time:o[0]}))}>${o[1]}</button>`)}
+          </div>
+        </div>
         <div className="sec"><h2>1 · Pilih <span>Kereta</span></h2>
           <p className="sub">15 model sebenar — foto model asal. ${car.name} · ${car.body} · ${car.year} · tangki ${car.tank}L · maks ${car.top} km/j</p>
           <div className="cars">
@@ -3489,22 +3562,10 @@ function App(){
           </div>
         </div>
 
-        <div className="sec"><h2>3 · Trafik, Masa & <span>Cuaca</span></h2>
-          <p className="sub">Trafik — Dense/Heavy di LPT bermakna jem dari Tol Gombak.</p>
+        <div className="sec"><h2>3 · <span>Trafik</span></h2>
+          <p className="sub">Trafik — Dense/Heavy di LPT bermakna jem dari Tol Gombak. 🌦️ Cuaca & masa ada di atas sekali setup (dan di hero).</p>
           <div className="opts">${[[16,"Sikit"],[34,"Sederhana"],[56,"Dense 🚗🚗"],[84,"Heavy 🚗🚗🚗"]].map(o=>
             html`<button key=${o[0]} className=${"opt"+(sel.traffic===o[0]?" sel":"")} onClick=${()=>setSel(s=>({...s,traffic:o[0]}))}>${o[1]}</button>`)}</div>
-          <p className="sub" style=${{marginTop:"14px"}}>Masa ${route.ghost?"(Laluan Ghost sentiasa tengah malam, kabus tebal)":""}</p>
-          <div className="opts">
-            ${[["pagi","🌤️ Pagi"],["senja","🌇 Senja"],["malam","🌙 Malam"]].map(o=>
-              html`<button key=${o[0]} className=${"opt"+((route.ghost?"malam":sel.time)===o[0]?" sel":"")} disabled=${route.ghost} aria-pressed=${(route.ghost?"malam":sel.time)===o[0]}
-                onClick=${()=>setSel(s=>({...s,time:o[0]}))}>${o[1]}</button>`)}
-          </div>
-          <p className="sub" style=${{marginTop:"14px"}}>Cuaca — <strong>🎲 Auto</strong> ialah asal: setiap pemanduan cuaca diundi, kebanyakan cerah/mendung, hujan & ribut sekali-sekala saja. Nak kunci satu cuaca, pilih sendiri.</p>
-          <div className="opts">
-            ${WEATHERS.map(o=>
-              html`<button key=${o[0]} className=${"opt"+(sel.weather===o[0]?" sel":"")} disabled=${route.ghost} aria-pressed=${sel.weather===o[0]}
-                onClick=${()=>setSel(s=>({...s,weather:o[0]}))}>${o[1]}</button>`)}
-          </div>
         </div>
 
         <div className="sec"><h2>4 · Misi</h2>
@@ -3528,7 +3589,8 @@ function App(){
         </div>
         <div className="stickybar"><div className="in">
           <button className="btn ghostb" style=${{flex:"0 0 auto"}} onClick=${()=>setScreen("menu")}>← MENU</button>
-          <button className="btn" onClick=${()=>startRun()}>▶ MULA PANDU · ${route.name.replace("👻 ","")} · ${car.name.replace("Perodua ","").replace("Proton ","")}</button>
+          <button className="btn ghostb wxsticky" aria-label=${"Cuaca "+(route.ghost?"kabus":sel.weather)+" — tekan untuk tukar cuaca"} title="Tekan untuk tukar cuaca" onClick=${()=>cycleWeather()}>🌦️ ${route.ghost?"🌫️ Kabus 👻":(WEATHERS.find(o=>o[0]===sel.weather)||["","🎲 Auto"])[1]}</button>
+          <button className="btn" aria-label=${"Mula pandu "+route.name+" dengan "+car.name} onClick=${()=>startRun()}>▶ MULA PANDU</button>
         </div></div>
       </div>`:null}
     </main>`:null}
@@ -3561,6 +3623,9 @@ function App(){
             <span>${station!=null?STATIONS[station].name:"Era FM"}${playing?" · LIVE":""}</span>
           </button>
           <button className="roundbtn" aria-label=${playing?"Matikan radio":"Hidupkan radio"} onClick=${toggleRadio}>${playing?"⏸":"▶"}</button>
+          <button className="wxpill" aria-label=${"Cuaca sekarang "+(route.ghost?"kabus tebal":WEATHER_LABEL[runWeather])+" — tekan untuk tukar cuaca"} title="Tukar cuaca (U)" onClick=${()=>cycleWeather()}>
+            <span>${route.ghost?"🌫️ Kabus":WEATHER_LABEL[runWeather]||"☀️ Cerah"}</span><small>CUACA · TEKAN TUKAR</small>
+          </button>
         </div>
         <div className="hudright">
           <div className="cruisepanel">
@@ -3650,7 +3715,7 @@ function App(){
         <div className="pedalwrap">
           <button className=${"autobtn"+(hud.cruise?" on":"")} aria-pressed=${hud.cruise}
             aria-label="Auto cruise — kekalkan kelajuan" onClick=${()=>{const g=G.current;if(g){g.cruise=!g.cruise;
-              showToast(g.cruise?"🛣️ Auto cruise ON":"🛣️ Auto cruise OFF",g.cruise?"Kekal "+cruiseSpd+" km/j — brek untuk batal.":"Kawal sendiri, Dr.",1800);}}}>Auto</button>
+              showToast(g.cruise?"🛣️ Auto cruise ON":"🛣️ Auto cruise OFF",g.cruise?"Kekal "+cruiseSpd+" km/j — brek untuk batal.":"Kawal sendiri.",1800);}}}>Auto</button>
         <div className="pedals" role="group" aria-label="Pedal kaki — brek dan minyak">
           <button className="pedal brake" aria-label="Pedal brek — tekan bahagian bawah pedal atau seret ke bawah untuk brek penuh" onPointerDown=${e=>press(e,"brake")} onPointerMove=${e=>pedalMove(e,"brake")} onPointerUp=${e=>release(e,"brake")} onPointerCancel=${e=>release(e,"brake")} onPointerLeave=${e=>release(e,"brake")} onContextMenu=${e=>e.preventDefault()}>
             <span className="p-arm" aria-hidden="true"></span>
@@ -3672,6 +3737,13 @@ function App(){
 
     ${paused&&screen==="drive"?html`<div className="overlay"><div className="modal">
       <h2>⏸ Jeda</h2><p className="sub">${route.name} · ${car.name} · ${route.ghost?"🌫️ Kabus tebal":WEATHER_LABEL[runWeather]} · 🎯 ${mission.name}<br />${mission.desc}</p>
+      <div className="wxbar" role="group" aria-label="Tukar cuaca masa jeda" style=${{marginTop:"12px"}}>
+        <span className="wxlab">🌦️ CUACA <small>— tukar terus</small></span>
+        ${WEATHERS.map(o=>
+          html`<button key=${o[0]} className=${"wxbtn"+((o[0]==="auto"?sel.weather==="auto":runWeather===o[0]&&sel.weather!=="auto")?" sel":"")} disabled=${route.ghost} aria-pressed=${o[0]==="auto"?sel.weather==="auto":runWeather===o[0]}
+            onClick=${()=>pickWeatherUI(o[0])}>${o[1]}</button>`)}
+        <span className="wxnow">${route.ghost?"👻 Ghost sentiasa kabus tebal":html`Sekarang: <b>${WEATHER_LABEL[runWeather]}</b>`}</span>
+      </div>
       <div className="row" style=${{marginTop:"14px"}}>
         <button className="btn" onClick=${()=>setPaused(false)}>▶ SAMBUNG PANDU</button>
         <button className="btn ghostb" onClick=${()=>setShowRadio(true)}>📻 RADIO</button>
@@ -3720,7 +3792,7 @@ function App(){
     ${finish?html`<div className="overlay"><div className="modal">
       <h2>🏁 Sampai <span>${route.to}!</span></h2>
       <p className="sub" style=${{fontSize:"30px",color:"var(--gold)",letterSpacing:"4px"}}>${"★".repeat(finish.stars)}${"☆".repeat(3-finish.stars)}</p>
-      <p className="sub">${finish.ok?"🎯 Misi “"+mission.name+"” BERJAYA! Ganjaran +"+finish.reward+" syiling.":"🎯 Misi “"+mission.name+"” belum tercapai kali ini — cuba lagi, Dr."}
+      <p className="sub">${finish.ok?"🎯 Misi “"+mission.name+"” BERJAYA! Ganjaran +"+finish.reward+" syiling.":"🎯 Misi “"+mission.name+"” belum tercapai kali ini — cuba lagi."}
         <br />Jumlah syiling diperoleh: <strong>${finish.earned>=0?"+":""}${finish.earned}</strong> · baki dompet 🪙 ${wallet}</p>
       <div className="stats">
         ${[[fmtTime(finish.time),"Masa"],[finish.score,"Markah santai"],[finish.overtakes,"Potongan bersih"],
@@ -3763,11 +3835,12 @@ function App(){
         <span><kbd>Auto</kbd></span><span>Auto cruise — kekalkan kelajuan cruise (laras di panel atas kanan / jeda)</span>
         <span><kbd>P</kbd></span><span>Jeda</span>
         <span><kbd>G</kbd></span><span>Tukar kualiti grafik — 💻 PC Lama → BIASA → 🔥 HIGH (asal: HIGH)</span>
+        <span><kbd>🌦️ Cuaca</kbd> / <kbd>U</kbd></span><span>Pilih cuaca di <strong>bar biru besar</strong> di hero & atas sekali setup — 🎲 Auto, ☀️ Cerah, ☁️ Mendung, 🌧️ Hujan, ⛈️ Ribut, 🌫️ Kabus. Masa memandu, tekan butang cuaca atas HUD (sebelah radio), dalam menu jeda, atau kekunci <strong>U</strong> — cuaca bertukar terus tanpa mula semula</span>
       </div>
       <p className="sub">🚗🚗 <strong>Simulator Pantai Timur:</strong> set trafik <strong>Dense</strong> atau <strong>Heavy</strong>, pilih LPT Pantai Timur, dan hadap jem slow-slow bermula dari Tol Gombak naik Karak. Kamera AES menyaman melebihi 110 km/j. Kumpul syiling emas untuk bengkel naik taraf.</p>
       <h3 style=${{fontSize:"26px",margin:"16px 0 8px"}}>🏅 Pencapaian sesi</h3>
       <div className="ach">${ACH.map(a=>html`<div key=${a[0]} className=${ach[a[0]]?"got":""}>${ach[a[0]]?a[1]:"🔒 "+a[1]}</div>`)}</div>
-      <p className="sub">Jom Jalan versi React (v7.2 Cuaca Pelbagai · HUD Malam · Kereta Terbang (sayap lipat rapat masuk badan bila mendarat) · Langgar Ada Akibat · Plaza Tol Sebenar · Dah Boleh Isi Minyak · 3D Sebenar · Pedal Realistik · Kualiti HIGH) — dibina semula dengan komponen & hooks React, enjin 3D sebenar Three.js (kamera kejar/orbit/bonet, cuaca Auto/cerah/mendung/hujan/ribut/kabus, jalan basah & titisan atas lensa masa hujan saja, minimap & meter bulat), foto backdrop & model kereta sebenar, bunyi enjin dijana langsung, dan 51 stesen radio Malaysia strim langsung dari penyiar masing-masing (hak siaran milik stesen; frekuensi Klang Valley/bandar utama). Panel GPS ialah snapshot semakan ${GPS_AS_OF} dengan pautan Google Maps untuk trafik semasa. Tiada akaun — cuma jalan raya, destinasi dan radio sebenar. Syiling & pencapaian sesi ini sahaja. <strong>🔥 Kualiti HIGH</strong> ialah tetapan asal: resolusi penuh, jarak pandangan paling jauh, alur lampu depan, hujan berlapis, kilauan cat kereta dan butiran jalan. Tukar ke <strong>BIASA</strong> atau <strong>💻 PC Lama</strong> di menu / jeda (atau kekunci <strong>G</strong>) jika PC perlahan — kualiti juga diturunkan setahap sendiri bila FPS rendah berterusan.</p>
+      <p className="sub">Jom Jalan versi React (v7.4 Untuk Semua · Cuaca Senang Jumpa · HUD Malam · Kereta Terbang (sayap lipat rapat masuk badan bila mendarat) · Langgar Ada Akibat · Plaza Tol Sebenar · Dah Boleh Isi Minyak · 3D Sebenar · Pedal Realistik · Kualiti HIGH) — dibina semula dengan komponen & hooks React, enjin 3D sebenar Three.js (kamera kejar/orbit/bonet, cuaca Auto/cerah/mendung/hujan/ribut/kabus, jalan basah & titisan atas lensa masa hujan saja, minimap & meter bulat), foto backdrop & model kereta sebenar, bunyi enjin dijana langsung, dan 51 stesen radio Malaysia strim langsung dari penyiar masing-masing (hak siaran milik stesen; frekuensi Klang Valley/bandar utama). Panel GPS ialah snapshot semakan ${GPS_AS_OF} dengan pautan Google Maps untuk trafik semasa. Tiada akaun — cuma jalan raya, destinasi dan radio sebenar. Syiling & pencapaian sesi ini sahaja. <strong>🔥 Kualiti HIGH</strong> ialah tetapan asal: resolusi penuh, jarak pandangan paling jauh, alur lampu depan, hujan berlapis, kilauan cat kereta dan butiran jalan. Tukar ke <strong>BIASA</strong> atau <strong>💻 PC Lama</strong> di menu / jeda (atau kekunci <strong>G</strong>) jika PC perlahan — kualiti juga diturunkan setahap sendiri bila FPS rendah berterusan.</p>
       <button className="btn" style=${{width:"100%"}} onClick=${()=>setShowHelp(false)}>FAHAM · JOM JALAN ▶</button>
     </div></div>`:null}
 
